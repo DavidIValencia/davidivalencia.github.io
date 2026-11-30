@@ -265,7 +265,7 @@ a:focus-visible, button:focus-visible {
 
 .experience-item:last-child { border-bottom: 1px solid var(--line); }
 
-.item-header, .work-header {
+.item-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -281,7 +281,7 @@ a:focus-visible, button:focus-visible {
 .item-title a { text-decoration-color: #9f98cc; }
 .item-title a:hover { color: var(--primary); text-decoration-color: currentColor; }
 
-.item-meta, .project-meta {
+.item-meta {
   color: var(--primary);
   font-size: .9rem;
   font-weight: 700;
@@ -321,43 +321,6 @@ a:focus-visible, button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.work {
-  padding-block: clamp(2.75rem, 5vw, 4.15rem) clamp(3rem, 6vw, 5.5rem);
-  border-top: 1px solid var(--line);
-}
-
-.work-header a, .project a { color: var(--primary); font-weight: 700; }
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: .6rem;
-  min-width: 0;
-  padding: 1.35rem;
-  border: 1px solid var(--line);
-  border-top: .28rem solid var(--primary);
-  border-radius: .65rem;
-  background: var(--paper);
-}
-
-.project h3 {
-  font-size: 1.4rem;
-  line-height: 1.15;
-  letter-spacing: -.04em;
-  overflow-wrap: anywhere;
-}
-
-.project p:not(.project-meta) { color: var(--muted); }
-.project a { margin-top: auto; padding-top: .4rem; }
-
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -393,12 +356,10 @@ a:focus-visible, button:focus-visible {
   .hero-art::before { background-size: 12.5% 25%; }
   .resume-layout { grid-template-columns: 1fr; }
   .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 32rem) {
   .sidebar { grid-template-columns: 1fr; }
-  .work-header { display: grid; gap: .65rem; }
 }
 
 @media print {
@@ -417,19 +378,12 @@ a:focus-visible, button:focus-visible {
   .print-contact { display: block; margin-top: .3rem; }
   .resume-layout { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 1rem; padding-block: 1rem; }
   .section-title { margin: 0; font-size: 17pt; }
-  .experience-list { display: block; }
-  .experience-list, .project-grid { margin-top: .35rem; }
+  .experience-list { display: block; margin-top: .35rem; }
   .experience-item { padding-block: .4rem; break-inside: avoid; }
-  .item-title, .sidebar-panel h2, .project h3 { font-size: 11pt; }
+  .item-title, .sidebar-panel h2 { font-size: 11pt; }
   .item-meta { font-size: 8.5pt; }
   .item-description { margin-top: .2rem; }
   .sidebar { grid-template-columns: 1fr; gap: .6rem; }
   .sidebar-panel, .sidebar-panel:first-child { padding: .6rem; background: #fff; border: 1px solid #ccc; break-inside: avoid; }
   .sidebar-panel h2 { margin-bottom: .3rem; }
-  .work { padding-block: .7rem 0; }
-  .work-header { display: flex; }
-  .work-header > a, .project p { display: none; }
-  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-  .project { break-inside: avoid; padding: .4rem .5rem; gap: .15rem; border-top-width: 1px; }
-  .project a { padding-top: 0; }
 }
