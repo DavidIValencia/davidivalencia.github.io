@@ -24,7 +24,7 @@
   --rule: #d8dbd2;
   --body: "DM Sans", Arial, sans-serif;
   --display: Newsreader, Georgia, serif;
-  --columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  --columns: minmax(0, 1.95fr) minmax(0, 1fr);
   --gutter: clamp(1.7rem, 4.25vw, 3.75rem);
   --inset: clamp(1.15rem, 2.65vw, 2.25rem);
 }
@@ -37,7 +37,7 @@ body {
   color: var(--ink);
   font: 1rem/1.65 var(--body);
 }
-h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 button { font: inherit; }
 [hidden] { display: none !important; }
@@ -115,7 +115,7 @@ a:focus-visible, button:focus-visible {
 }
 .profile h1 {
   margin: .32em 0 .09em -.033em;
-  font: 500 clamp(3.2rem, 8.45vw, 7.5rem)/.87 var(--display);
+  font: 500 clamp(3.2rem, 8.45vw, 7rem)/.87 var(--display);
   letter-spacing: -.04em;
 }
 .profile-role {
@@ -133,7 +133,7 @@ a:focus-visible, button:focus-visible {
   font-size: 1.04rem;
   line-height: 1.6;
 }
-.print-site { display: none; }
+.print-site, .print-page-heading { display: none; }
 
 .resume-layout {
   align-items: start;
@@ -145,6 +145,11 @@ a:focus-visible, button:focus-visible {
 .section-title {
   font: 500 clamp(2.25rem, 3.35vw, 3.1rem)/1 var(--display);
   letter-spacing: -.025em;
+}
+.earlier-experience { margin-top: 2.45rem; }
+.earlier-title {
+  font: 500 1.9rem/1.1 var(--display);
+  letter-spacing: -.02em;
 }
 
 .experience-list {
@@ -170,11 +175,6 @@ a:focus-visible, button:focus-visible {
   letter-spacing: -.022em;
   line-height: 1.3;
 }
-.item-title a {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-}
-.item-title a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .item-meta {
   flex-shrink: 0;
   color: var(--muted);
@@ -188,11 +188,14 @@ a:focus-visible, button:focus-visible {
   font-size: .95rem;
   font-weight: 600;
 }
-.item-description {
+.item-description, .item-details {
   max-width: 68ch;
   margin-top: .4rem;
   color: var(--text);
 }
+.item-details { padding-inline-start: 1.2em; }
+.item-details li + li { margin-top: .38rem; }
+.item-details li::marker { color: var(--accent); }
 
 .sidebar {
   display: grid;
@@ -226,6 +229,32 @@ a:focus-visible, button:focus-visible {
 }
 .skill-list dd { margin: .12rem 0 .8rem; }
 .skill-list dd:last-child { margin-bottom: 0; }
+
+.ai-list dd:not(:last-child) { margin-bottom: 1rem; }
+
+.website-list {
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.website-list li { border-bottom: 1px solid var(--rule); }
+.website-list a {
+  display: block;
+  padding-block: .65rem;
+  text-decoration: none;
+}
+.website-list strong {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.website-list a:hover strong { text-decoration-thickness: 2px; }
+.website-list span {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+}
 
 @media (max-width: 60rem) {
   .item-header { flex-wrap: wrap; }
@@ -293,31 +322,48 @@ a:focus-visible, button:focus-visible {
     line-height: inherit;
   }
   .print-site { display: block; margin-top: .25rem; color: var(--muted); font-size: 9pt; }
-  .resume-layout {
-    grid-template-columns: var(--columns);
-    margin: 0;
-    padding-block: 1rem 0;
-    border: 0;
-  }
+  .resume-layout { display: block; margin: 0; padding-block: 1rem 0; border: 0; }
   .section-title { font-size: 18pt; }
+  .earlier-experience { margin: 0; break-before: page; }
+  .earlier-title { font-size: 16pt; }
   .experience-list { margin-top: .42rem; }
-  .experience-item { padding-block: .44rem .52rem; break-inside: avoid; }
+  .experience-item { padding-block: .3rem .4rem; break-inside: avoid; }
   .item-title { font-size: 11pt; }
   .item-meta { font-size: 8.5pt; }
   .item-subtitle { font-size: 9.25pt; }
-  .item-description { margin-top: .18rem; }
+  .item-description, .item-details { max-width: none; margin-top: .16rem; }
+  .item-details li + li { margin-top: .12rem; }
   .sidebar {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding: 0 0 0 var(--inset);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: "ai websites" "ai education" "ai skills";
+    align-items: start;
+    gap: .95rem 1.5rem;
+    margin-top: .95rem;
+    padding: .85rem 0 0;
     border: 0;
-    border-inline-start: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
   }
+  .print-page-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+    padding-bottom: .55rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .print-page-heading strong { font: 500 18pt/1 var(--display); }
+  .print-page-heading span { color: var(--muted); font-size: 9pt; }
+  #ai { grid-area: ai; }
+  #websites { grid-area: websites; }
+  #education { grid-area: education; }
+  #skills { grid-area: skills; }
   .sidebar .section-title { margin-bottom: .55rem; }
   .sidebar > section + section { padding: 0; border: 0; }
   .education-entry h3, .skill-list dt { font-size: 10pt; }
   .education-entry p, .skill-list dd { font-size: 9.5pt; line-height: 1.35; }
   .degree span { font-size: 8.5pt; }
   .education-entry + .education-entry { margin-top: .5rem; padding-top: .5rem; }
-  .skill-list dd { margin-bottom: .45rem; }
+  .skill-list dd, .ai-list dd:not(:last-child) { margin-bottom: .45rem; }
+  .website-list a { padding-block: .3rem; }
+  .website-list span { font-size: 9pt; }
 }
