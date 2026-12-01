@@ -48,24 +48,19 @@ nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.7rem); }
 nav a { font-size: .875rem; font-weight: 600; padding-block: .65rem; color: #dde1d9; }
 nav a:hover, .email:hover { color: var(--lime); }
 .cover, .products, .teaching, .education, .resume { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
-.cover { align-items: center; padding-block: clamp(3rem, 5vw, 5.4rem); }
+.cover { align-items: center; padding-block: clamp(2.5rem, 4.6vw, 4.5rem); }
 .domain, .date, .download small { font: 600 .73rem/1.4 var(--sans); letter-spacing: .07em; }
 h1, .display { font-family: var(--display); font-weight: 600; text-transform: uppercase; }
-h1 { max-width: 11ch; font-size: clamp(4.65rem, 7.45vw, 8.4rem); letter-spacing: -.035em; line-height: .88; margin-left: -.024em; }
+h1 { font-size: clamp(4rem, 6.4vw, 6.7rem); letter-spacing: -.035em; line-height: .9; margin-left: -.024em; }
 h1 span { display: block; color: var(--lime); }
-.blurb { color: #d1d7ce; max-width: 48ch; margin-top: 1.45rem; line-height: 1.6; font-size: clamp(1rem, 1.25vw, 1.14rem); }
+.blurb { color: #e1e5dd; max-width: 47ch; line-height: 1.5; font-size: clamp(1.05rem, 1.55vw, 1.32rem); }
 .text-link { display: inline-flex; align-items: center; gap: .85rem; margin-top: 1.25rem; padding-block: .35rem; color: var(--lime); font-size: .92rem; font-weight: 650; border-bottom: 1px solid #839a50; }
 .text-link:hover { border-color: var(--lime); }
-.ai { min-width: 0; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
-.ai h2, .lesson h3 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.15; letter-spacing: -.045em; }
-.workflow { margin: 1.35rem 0 0; padding: 0; list-style: none; }
-.workflow li { position: relative; padding-left: 1.5rem; }
-.workflow li:not(:last-child) { padding-bottom: 1.05rem; }
-.workflow li::before { content: ""; position: absolute; top: .55rem; left: .04rem; width: .53rem; height: .53rem; border: 1px solid var(--lime); border-radius: 50%; z-index: 1; background: var(--ink); }
-.workflow li:last-child::before { background: var(--lime); }
-.workflow li:not(:last-child)::after { content: ""; position: absolute; left: .27rem; top: .75rem; height: 100%; width: 1px; background: #657453; }
-.workflow h3 { font-size: 1.07rem; letter-spacing: -.02em; }
-.workflow p { max-width: 58ch; margin-top: .14rem; color: var(--pale); font-size: .96rem; line-height: 1.53; }
+.ai { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 3.8vw, 3.5rem) var(--section-space); }
+.achievements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.65rem var(--gutter); margin: clamp(1.35rem, 2.35vw, 2rem) 0 0; padding: 0; list-style: none; }
+.achievements li { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.achievements h3 { color: var(--white); font-size: clamp(1.2rem, 1.8vw, 1.65rem); letter-spacing: -.035em; line-height: 1.22; }
+.achievements p { max-width: 62ch; margin-top: .55rem; color: #ccd2cb; font-size: 1rem; line-height: 1.55; }
 
 .paper { background: var(--paper); color: var(--ink); }
 .websites { padding-block: var(--section-space); }
@@ -85,26 +80,7 @@ h1 span { display: block; color: var(--lime); }
 .product > p { max-width: 58ch; margin-top: .8rem; color: #3f4840; font-size: 1rem; line-height: 1.55; }
 
 .teaching, .education { align-items: start; border-top: 1px solid var(--light-rule); padding-block: var(--section-space); }
-.teaching-lead { max-width: 29ch; margin-top: 1.25rem; font-size: clamp(1.35rem, 2.25vw, 2rem); line-height: 1.2; letter-spacing: -.045em; font-weight: 600; }
-.teaching-copy > p:last-child { max-width: 56ch; margin-top: .9rem; color: #3f4840; line-height: 1.58; }
-.lesson { align-self: center; padding: clamp(1.15rem, 2.5vw, 2.2rem); background: #e6eadf; border: 1px solid #bfc9b7; }
-.lesson-source { margin-bottom: .5rem; color: #46543e; font-size: .74rem; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; }
-.lesson-intro { max-width: 43ch; margin-top: .55rem; color: #3f4840; }
-.lesson-example { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 1.45rem; border-top: 1px solid #aeb9a8; }
-#lesson-switch { position: absolute; left: 0; top: 0; width: 2.35rem; height: 3.25rem; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
-.lesson-control { display: inline-flex; width: fit-content; align-items: center; gap: .6rem; min-height: 3.25rem; font-size: .92rem; font-weight: 650; cursor: pointer; }
-.control-track { position: relative; width: 2.35rem; height: 1.35rem; flex: none; border: 1px solid #626e60; border-radius: 1rem; background: #c1cabc; }
-.control-track::before { content: ""; position: absolute; top: .15rem; left: .15rem; width: .92rem; height: .92rem; border-radius: 50%; background: #374235; }
-#lesson-switch:checked ~ .lesson-control .control-track { background: var(--lime); border-color: #526635; }
-#lesson-switch:checked ~ .lesson-control .control-track::before { transform: translateX(.98rem); }
-#lesson-switch:focus-visible ~ .lesson-control { outline: 2px solid #3a6044; outline-offset: 3px; }
-.lesson-code { font: .9rem/1.5 ui-monospace, monospace; }
-.lesson-output { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: .65rem; min-height: 3.8rem; color: #e4e9de; background: #28312b; font-weight: 600; }
-.bulb { width: .85rem; height: .85rem; border: 1.5px solid currentColor; border-radius: 50%; }
-#lesson-switch:checked ~ .lesson-output { color: #203117; background: #d4f778; }
-#lesson-switch:checked ~ .lesson-output .bulb { background: currentColor; }
-.lesson-example .when-on, #lesson-switch:checked ~ * .when-off { display: none; }
-#lesson-switch:checked ~ * .when-on { display: inline; }
+.teaching > p { max-width: 59ch; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.6; color: #3f4840; }
 .degrees article { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem 1rem; }
 .degrees article + article { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--light-rule); }
 .degrees h3 { font-size: clamp(1.25rem, 1.9vw, 1.7rem); }
@@ -128,7 +104,7 @@ h1 span { display: block; color: var(--lime); }
   .location { font-size: .73rem; }
   nav { gap: .85rem; }
   nav a { font-size: .8rem; }
-  .cover, .products, .teaching, .education { grid-template-columns: 1fr; }
+  .cover, .products, .teaching, .education, .achievements { grid-template-columns: 1fr; }
   .cover { gap: 2rem; padding-block: 2.5rem 2.75rem; }
   h1 { font-size: clamp(3.7rem, 16vw, 6rem); max-width: none; }
   .blurb { max-width: 58ch; }
@@ -152,19 +128,18 @@ h1 span { display: block; color: var(--lime); }
   .wrap { width: 100%; }
   .mast { min-height: auto; border: 0; }
   .brand { font-size: 19pt; }
-  .mast nav, .skip, .text-link, .product-image, .out-arrow, .download, .lesson { display: none; }
+  .mast nav, .skip, .text-link, .product-image, .out-arrow, .download { display: none; }
   .cover, .education, .teaching, .resume { display: block; padding: 8pt 0; }
   .location { color: #222; }
   h1 { font-size: 19pt; text-transform: none; letter-spacing: 0; }
   h1 { max-width: none; }
   h1 span { display: inline; }
-  .blurb, .workflow p, .teaching-copy p { color: #222; max-width: none; margin-top: 4pt; font-size: 10pt; }
+  .blurb, .achievements p, .teaching > p { color: #222; max-width: none; margin-top: 4pt; font-size: 10pt; }
   .ai { margin-top: 10pt; border: 0; padding: 0; }
   .ai h2, .display { color: #111; font: 600 15pt var(--sans); text-transform: none; }
-  .workflow { margin-top: 4pt; }
-  .workflow li, .workflow li:not(:last-child) { padding: 0 0 4pt; }
-  .workflow li::before, .workflow li::after { display: none; }
-  .workflow h3 { font-size: 11pt; }
+  .achievements { display: block; margin-top: 4pt; }
+  .achievements li { break-inside: avoid; border: none; padding: 0 0 5pt; }
+  .achievements h3 { font-size: 11pt; }
   .websites { padding: 10pt 0; }
   .products { margin: 4pt 0; gap: 15pt; }
   .product-heading, .product > p, .email { margin-top: 4pt; }
