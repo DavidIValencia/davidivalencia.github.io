@@ -4,208 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David Valencia — Software Engineer &amp; Computer Science Educator</title>
-  <meta name="description" content="David Valencia’s résumé. Software engineering, applied AI, and computer science education.">
-  <meta name="theme-color" content="#f9f8f5">
+  <meta name="description" content="David Valencia is a software engineer and computer science educator in Redondo Beach, California. Explore his applied AI work, websites, education, and résumé.">
+  <meta name="theme-color" content="#f8f5ee">
   <meta property="og:type" content="website">
   <meta property="og:title" content="David Valencia — Software Engineer &amp; Computer Science Educator">
-  <meta property="og:description" content="Experience building software, AI workflows, and computer science curricula.">
+  <meta property="og:description" content="Applied AI, education software, and print production. Based in Redondo Beach, California.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
+  <meta property="og:image" content="https://davidivalencia.github.io/assets/pacific-study.webp">
+  <meta property="og:image:alt" content="A coastal print of a Pacific swell beneath a vermilion sun">
   <link rel="canonical" href="https://davidivalencia.github.io/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf">
+  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=2">
+  <link rel="stylesheet" href="assets/resume.css?v=3">
   <script src="assets/print.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header frame">
-    <nav class="site-nav" aria-label="Sections">
-      <a href="#experience">Experience</a>
-      <a href="#ai">AI Skills</a>
+  <header class="masthead wrap">
+    <a class="monogram" href="#top" aria-label="David Valencia, back to top">dv<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#ai">AI work</a>
       <a href="#websites">Websites</a>
       <a href="#education">Education</a>
+      <a href="#resume">Résumé</a>
     </nav>
-    <button class="print-button" type="button" data-print hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>
-      </svg>
-      Print résumé
-    </button>
   </header>
 
-  <main class="frame" id="main">
-    <section class="profile" aria-labelledby="name">
-      <div>
-        <p class="profile-location">San Francisco Bay Area</p>
-        <h1 id="name">David Valencia</h1>
-        <p class="profile-role">Software Engineer &amp; Computer Science Educator</p>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="hero-text">
+        <p class="location">Redondo Beach, California</p>
+        <h1 id="name">David <span>Valencia</span></h1>
+        <p class="role">Software engineer &amp; computer science educator</p>
+        <p class="blurb">I build a browser-based coding classroom at 8Bit Academy and software that takes trading cards from artwork to press at Prospect Sports. I also design coding agents and test how well language models work on local hardware.</p>
+        <a class="download" href="assets/david-valencia-resume.pdf" download="David-Valencia-Resume.pdf">Download résumé <span class="format">PDF</span><span class="down" aria-hidden="true">↓</span></a>
       </div>
-      <p class="profile-summary">I build software for education and commerce, develop and evaluate AI workflows, and teach computer science from grade school through adult bootcamps.</p>
-      <p class="print-site">davidivalencia.github.io</p>
+      <img class="hero-art" src="assets/pacific-study.webp" width="1024" height="1024" fetchpriority="high" alt="A vermilion sun above a Pacific swell carved in sweeping cobalt lines.">
     </section>
 
-    <div class="resume-layout">
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 class="section-title" id="experience-title">Experience</h2>
-        <ul class="experience-list" role="list">
-          <li class="experience-item">
-            <article>
-              <div class="item-header">
-                <h3 class="item-title">Prospect Sports</h3>
-                <p class="item-meta">Jul 2026 – Present</p>
-              </div>
-              <p class="item-subtitle">Software Development</p>
-              <p class="item-description">Build the storefront and production software for limited-edition athlete trading cards.</p>
-              <ul class="item-details">
-                <li>Develop responsive Shopify release pages and cover navigation, layouts, and commerce flows with Playwright regression tests.</li>
-                <li>Build a Node.js production engine that turns artwork and templates into card layouts, review proofs, layered CMYK Photoshop files, and color-managed print exports.</li>
-                <li>Use multimodal AI to plan and refine artwork layers. Separate visual review from generation, validate structured outputs, and render the approved plans in code.</li>
-                <li>Automate repeatable production with resumable batches, verified file packages, and an offline proof viewer.</li>
-              </ul>
-            </article>
-          </li>
-          <li class="experience-item">
-            <article>
-              <div class="item-header">
-                <h3 class="item-title">8Bit Academy</h3>
-                <p class="item-meta">Nov 2025 – Present</p>
-              </div>
-              <p class="item-subtitle">Software Development</p>
-              <p class="item-description">Build the platform for live, one-on-one coding and math tutoring in Next.js, React, TypeScript, and MongoDB.</p>
-              <ul class="item-details">
-                <li>Connect curriculum and math problem sets to a browser-based coding workspace with multi-file projects, interactive execution, autosave, and version recovery.</li>
-                <li>Build distinct student, tutor, and family workflows. Implement recurring bookings with time-zone handling, availability checks, and Google Calendar and Zoom integrations.</li>
-                <li>Integrate Stripe subscriptions and lesson credits, plus instructor notes and lesson notifications for families.</li>
-                <li>Build repeatable AWS release and rollback tooling, monitoring, and regression tests for the platform.</li>
-              </ul>
-            </article>
-          </li>
-          <li class="experience-item">
-            <article>
-              <div class="item-header">
-                <h3 class="item-title">Grand Circus</h3>
-                <p class="item-meta">Jul 2023 – Apr 2025</p>
-              </div>
-              <p class="item-subtitle">Full-Stack JavaScript Instructor</p>
-              <p class="item-description">Taught multiple cohorts of adult learners in the after-hours full-stack JavaScript bootcamp.</p>
-              <ul class="item-details">
-                <li>Built lesson apps and practice assessments covering TypeScript, React state and routing, Express and MongoDB APIs, and Firebase authentication and deployment.</li>
-                <li>Coached students on Git branching, pull requests, and code review, and guided them through capstone projects.</li>
-              </ul>
-            </article>
-          </li>
-          <li class="experience-item">
-            <article>
-              <div class="item-header">
-                <h3 class="item-title">Juni Learning</h3>
-                <p class="item-meta">Jun 2019 – Nov 2025</p>
-              </div>
-              <p class="item-subtitle">Senior Instructor II</p>
-              <p class="item-description">Led the JavaScript curriculum and taught computer science to students ages 6–18.</p>
-              <ul class="item-details">
-                <li>Developed lessons in JavaScript, Python, machine learning, and math, and served as a point of contact for USACO competitive programming preparation.</li>
-                <li>Built a Canvas-based interactive math tool, helped troubleshoot the learning portal, and evaluated prospective instructors.</li>
-              </ul>
-            </article>
-          </li>
-        </ul>
-
-        <div class="earlier-experience">
-          <p class="print-page-heading" aria-hidden="true"><strong>David Valencia</strong><span>davidivalencia.github.io</span></p>
-          <h3 class="earlier-title">Earlier Experience</h3>
-          <ul class="experience-list" role="list">
-            <li class="experience-item">
-              <article>
-                <div class="item-header">
-                  <h4 class="item-title">San Francisco Unified School District</h4>
-                  <p class="item-meta">Dec 2018 – Jun 2019</p>
-                </div>
-                <p class="item-subtitle">Substitute Teacher</p>
-              </article>
-            </li>
-            <li class="experience-item">
-              <article>
-                <div class="item-header">
-                  <h4 class="item-title">Keyo AI</h4>
-                  <p class="item-meta">Mar – Apr 2018</p>
-                </div>
-                <p class="item-subtitle">Software Engineer, Contract</p>
-                <p class="item-description">Implemented a cross-browser consumer website and built Selenium test suites for the administrator and landlord portals.</p>
-              </article>
-            </li>
-            <li class="experience-item">
-              <article>
-                <div class="item-header">
-                  <h4 class="item-title">Lyon &amp; Post</h4>
-                  <p class="item-meta">Oct 2016 – Mar 2018</p>
-                </div>
-                <p class="item-subtitle">Software Engineer</p>
-                <p class="item-description">Built storefront and CRM features in Ember.js and CoffeeScript. Developed and tested the Rails API with RSpec, integrated ShipStation and Mandrill, and supported A/B testing with Mixpanel.</p>
-              </article>
-            </li>
-          </ul>
+    <section class="ai-band" id="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <h2 id="ai-title">AI work</h2>
+        <div class="inference">
+          <div class="measurement" aria-hidden="true"><span>≈</span>250k<span class="unit">input tokens</span></div>
+          <div>
+            <h3>Testing long-context inference on a Mac</h3>
+            <p>I served Qwen locally with llama.cpp and verified that it could retrieve a target from roughly 250,000 input tokens in one test. I profiled latency, throughput, and memory while tuning quantization and context settings on Apple silicon.</p>
+          </div>
         </div>
-      </section>
+        <div class="ai-grid">
+          <article>
+            <h3>Multi-agent engineering</h3>
+            <p>I built a system that assigns coding tasks to agents, tracks dependencies, and gives each agent an isolated Git worktree. Typed handoffs and review gates carry the work into integration. Custom Model Context Protocol (MCP) tools extend Codex and Claude.</p>
+          </article>
+          <article>
+            <h3>Agent evaluation</h3>
+            <p>To compare coding agents, I built a harness that gives them the same prompts, workspaces, and graders. I integrated SWE-bench Lite and GAIA task adapters and tied scoring to test results and the files each agent produced.</p>
+          </article>
+          <article>
+            <h3>Multimodal production</h3>
+            <p>For Prospect Sports, I use visual models to analyze artwork and propose card layers. An independent review checks the plan, a schema validates it, and a renderer builds the approved layout and print files.</p>
+          </article>
+          <article>
+            <h3>Image model fine-tuning</h3>
+            <p>In experimental FLUX.2 LoRA runs on Apple silicon, I curated and captioned image datasets, tracked their provenance, and compared training checkpoints against held-out examples.</p>
+          </article>
+          <article>
+            <h3>AI-assisted review</h3>
+            <p>I built an OpenAI tool that returns line-specific feedback on TypeScript and React pull requests. For estimating work, I built a workflow that converts Illustrator drawing data into validated Excel estimates for human review.</p>
+          </article>
+          <article>
+            <h3>Algorithms &amp; teaching</h3>
+            <p>I implemented a genetic algorithm and a JavaScript simulation of Bayesian belief updating. At Juni Learning, I developed introductory machine learning lessons for young programmers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <aside class="sidebar" aria-label="Skills, websites, and education">
-        <section id="ai" aria-labelledby="ai-title">
-          <h2 class="section-title" id="ai-title">AI Skills</h2>
-          <dl class="skill-list ai-list">
-            <dt>Agent systems and tool integration</dt>
-            <dd>Build multi-agent coding workflows with role-based model routing, dependency scheduling, isolated Git worktrees, typed handoffs, and review gates. Integrate Codex and Claude with custom tools through the Model Context Protocol (MCP).</dd>
-            <dt>Model and agent evaluation</dt>
-            <dd>Build evaluation harnesses that standardize tasks, prompts, workspaces, and graders across agents. Integrated SWE-bench Lite and GAIA tasks, with scoring backed by tests and artifacts.</dd>
-            <dt>Local inference and model serving</dt>
-            <dd>Serve and tune Qwen with llama.cpp on Apple silicon and CPU backends using quantization, context profiles, and OpenAI-compatible streaming endpoints. Verified a retrieval task at roughly 250,000 input tokens and profiled latency, throughput, and memory use.</dd>
-            <dt>Multimodal creative workflows</dt>
-            <dd>Use visual models for image analysis, artwork refinement, and structured layer planning. Pair independent visual review with schema validation and deterministic rendering.</dd>
-            <dt>Image model fine-tuning</dt>
-            <dd>Build experimental FLUX.2 LoRA workflows on Apple silicon. Curate and caption training data, track provenance, reproduce training runs, select checkpoints, and evaluate against held-out examples.</dd>
-            <dt>Workflow automation</dt>
-            <dd>Built OpenAI-powered pull-request review that returns line-specific feedback on TypeScript and React diffs. Built a human-reviewed workflow for turning Illustrator drawing data into validated Excel estimates.</dd>
-            <dt>Algorithms and modeling</dt>
-            <dd>Implemented a configurable genetic algorithm and a simulation of Bayesian belief updating in JavaScript. Developed introductory machine learning curriculum at Juni Learning.</dd>
-          </dl>
-        </section>
+    <section class="websites wrap" id="websites" aria-labelledby="websites-title">
+      <h2 id="websites-title">Websites</h2>
+      <div class="site-grid">
+        <a class="site-card" href="https://www.8bit.academy/">
+          <div class="site-preview"><img src="assets/8bit-academy.webp" loading="lazy" width="1280" height="608" alt=""></div>
+          <div class="site-name"><h3>8Bit Academy</h3><span aria-hidden="true">↗</span></div>
+          <p>I build the learning platform for live coding and math lessons, from the in-browser editor to scheduling and family accounts.</p>
+          <span class="domain">8bit.academy</span>
+        </a>
+        <a class="site-card" href="https://collectprospect.com/">
+          <div class="site-preview"><img src="assets/prospect-sports.webp" loading="lazy" width="1280" height="608" alt=""></div>
+          <div class="site-name"><h3>Prospect Sports</h3><span aria-hidden="true">↗</span></div>
+          <p>I develop the trading-card storefront and the production tools that turn layered artwork into proofs and color-managed print files.</p>
+          <span class="domain">collectprospect.com</span>
+        </a>
+      </div>
+    </section>
 
-        <section id="websites" aria-labelledby="websites-title">
-          <h2 class="section-title" id="websites-title">Websites</h2>
-          <ul class="website-list" role="list">
-            <li><a href="https://www.8bit.academy/"><strong>8Bit Academy</strong><span>8bit.academy</span></a></li>
-            <li><a href="https://collectprospect.com/"><strong>Prospect Sports</strong><span>collectprospect.com</span></a></li>
-          </ul>
-        </section>
+    <section class="education section-grid wrap" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="entries">
+        <article>
+          <div class="entry-heading"><h3>M.A. in Philosophy</h3><p class="dates">2020–2022</p></div>
+          <p class="institution">University of Colorado Boulder</p>
+          <p>Commentator, Rocky Mountain Ethics Congress (2020)</p>
+        </article>
+        <article>
+          <div class="entry-heading"><h3>B.S. in Business Administration</h3><p class="dates">2009–2013</p></div>
+          <p class="institution">University of Southern California</p>
+          <p>Marketing concentration · Dean’s Award Scholar · Marshall Dean’s List</p>
+        </article>
+      </div>
+    </section>
 
-        <section id="education" aria-labelledby="education-title">
-          <h2 class="section-title" id="education-title">Education</h2>
-          <div class="education-entry">
-            <h3>University of Colorado Boulder</h3>
-            <p class="degree">M.A. in Philosophy <span>2020–2022</span></p>
-            <p>Conference commentator, RoME XIII</p>
-          </div>
-          <div class="education-entry">
-            <h3>University of Southern California</h3>
-            <p class="degree">B.S. in Business Administration <span>2009–2013</span></p>
-            <p>Marketing concentration, Dean’s Award Scholar, Marshall Dean’s List</p>
-          </div>
-        </section>
-
-        <section id="skills" aria-labelledby="skills-title">
-          <h2 class="section-title" id="skills-title">Technical Skills</h2>
-          <dl class="skill-list">
-            <dt>Languages</dt>
-            <dd>JavaScript, TypeScript, Python, Java, Ruby, C++</dd>
-            <dt>Web development</dt>
-            <dd>Next.js, React, Node.js, Express, Shopify, Ruby on Rails, Firebase, PostgreSQL, MongoDB</dd>
-            <dt>Delivery and testing</dt>
-            <dd>AWS, Docker, GitHub Actions, Playwright, Jest, RSpec, Selenium</dd>
-            <dt>Teaching</dt>
-            <dd>Curriculum design, bootcamp instruction, USACO preparation</dd>
-          </dl>
-        </section>
-      </aside>
-    </div>
+    <section class="resume wrap" id="resume" aria-labelledby="resume-title">
+      <div class="resume-heading">
+        <h2 id="resume-title">Résumé</h2>
+        <div class="resume-actions">
+          <a class="download" href="assets/david-valencia-resume.pdf" download="David-Valencia-Resume.pdf">Download résumé <span class="format">PDF</span><span class="down" aria-hidden="true">↓</span></a>
+          <button type="button" data-print hidden>Print page</button>
+        </div>
+      </div>
+      <div class="section-grid work" id="experience">
+        <h3 class="side-title">Experience</h3>
+        <div class="entries jobs">
+          <article>
+            <div class="entry-heading"><h4>Prospect Sports</h4><p class="dates">Jul 2026 – Present</p></div>
+            <p class="institution">Software Development</p>
+            <ul>
+              <li>Develop responsive Shopify release pages for limited-edition athlete trading cards and test navigation, layouts, and commerce flows with Playwright.</li>
+              <li>Build a Node.js engine that turns artwork and templates into card layouts, review proofs, layered CMYK Photoshop files, and color-managed print exports.</li>
+              <li>Use multimodal AI to plan artwork layers and refine them through independent visual review. Run approved designs in resumable batches with verified file packages and an offline proof viewer.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>8Bit Academy</h4><p class="dates">Nov 2025 – Present</p></div>
+            <p class="institution">Software Development</p>
+            <ul>
+              <li>Build a live tutoring platform in Next.js, React, TypeScript, and MongoDB. Connect coding and math curricula to a multi-file browser workspace with interactive execution, autosave, and version recovery.</li>
+              <li>Implement recurring bookings across time zones, check instructor availability, and integrate Google Calendar and Zoom. Connect Stripe subscriptions and lesson credits to family accounts, instructor notes, and notifications.</li>
+              <li>Develop AWS release and rollback tooling, monitoring, and regression tests for the platform.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>Grand Circus</h4><p class="dates">Jul 2023 – Apr 2025</p></div>
+            <p class="institution">Full-Stack JavaScript Instructor</p>
+            <ul>
+              <li>Taught multiple after-hours bootcamp cohorts for adults. Built lesson applications and assessments covering TypeScript, React, Express, MongoDB, and Firebase authentication and deployment.</li>
+              <li>Coached students through Git branching, pull requests, code review, and full-stack capstone projects.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>Juni Learning</h4><p class="dates">Jun 2019 – Nov 2025</p></div>
+            <p class="institution">Senior Instructor II</p>
+            <ul>
+              <li>Led the JavaScript curriculum and taught computer science to students ages 6–18. Developed lessons in Python, JavaScript, machine learning, and math, and supported USACO competitive programming preparation.</li>
+              <li>Built an interactive Canvas-based math tool, helped troubleshoot the learning portal, and evaluated prospective instructors.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>San Francisco Unified School District</h4><p class="dates">Dec 2018 – Jun 2019</p></div>
+            <p class="institution">Substitute Teacher</p>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>Keyo AI</h4><p class="dates">Mar – Apr 2018</p></div>
+            <p class="institution">Software Engineer, Contract</p>
+            <p>Implemented a cross-browser consumer website and built Selenium test suites for the administrator and landlord portals.</p>
+          </article>
+          <article>
+            <div class="entry-heading"><h4>Lyon &amp; Post</h4><p class="dates">Oct 2016 – Mar 2018</p></div>
+            <p class="institution">Software Engineer</p>
+            <p>Built storefront and CRM features in Ember.js and CoffeeScript, and developed and tested the Rails API with RSpec. Integrated ShipStation and Mandrill and supported A/B testing with Mixpanel.</p>
+          </article>
+        </div>
+      </div>
+      <div class="section-grid technical" id="skills">
+        <h3 class="side-title">Technical skills</h3>
+        <dl>
+          <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, Ruby, C++</dd>
+          <dt>Web &amp; data</dt><dd>Next.js, React, Node.js, Express, Shopify, Ruby on Rails, Firebase, PostgreSQL, MongoDB</dd>
+          <dt>Delivery &amp; testing</dt><dd>AWS, Docker, GitHub Actions, Git, Playwright, Jest, RSpec, Selenium</dd>
+          <dt>Education</dt><dd>Curriculum design, bootcamp instruction, competitive programming preparation</dd>
+        </dl>
+      </div>
+    </section>
   </main>
+  <footer class="wrap"><span>David Valencia</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
