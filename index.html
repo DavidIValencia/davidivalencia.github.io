@@ -3,58 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Valencia — Software Engineering &amp; Applied AI</title>
-  <meta name="description" content="David Valencia builds production websites and multi-agent software workflows in Redondo Beach, California. Explore 8Bit Academy, Prospect Sports, and his résumé.">
+  <title>David Valencia — Software Engineering, Applied AI &amp; Teaching</title>
+  <meta name="description" content="David Valencia is a software engineer and computer science educator in Redondo Beach, California. Explore his production websites, AI work, teaching, and résumé.">
   <meta name="theme-color" content="#161918">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="David Valencia — Software Engineering &amp; Applied AI">
-  <meta property="og:description" content="Production websites, agentic workflows, and local AI agents. Redondo Beach, California.">
+  <meta property="og:title" content="David Valencia — Software Engineering, Applied AI &amp; Teaching">
+  <meta property="og:description" content="Production websites, local and hosted AI agents, and hands-on computer science teaching. Redondo Beach, California.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
-  <meta property="og:image" content="https://davidivalencia.github.io/assets/agent-teams.webp">
-  <meta property="og:image:alt" content="Interwoven strands representing a team of software agents">
+  <meta property="og:image" content="https://davidivalencia.github.io/assets/classroom-workspace.webp">
+  <meta property="og:image:alt" content="A Python Turtle lesson running in the 8Bit Academy classroom">
   <link rel="canonical" href="https://davidivalencia.github.io/">
   <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf?v=4">
-  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=4">
-  <script src="assets/agent-tabs.js" defer></script>
+  <link rel="stylesheet" href="assets/resume.css?v=5">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast wrap">
-    <a class="brand" href="#top" aria-label="David Valencia, home"><span class="brand-mark" aria-hidden="true"></span>David Valencia</a>
+    <div class="identity">
+      <a class="brand" href="#top" aria-label="David Valencia, home">David Valencia</a>
+      <p class="location">Redondo Beach, California</p>
+    </div>
     <nav aria-label="Main navigation">
-      <a href="#ai">AI work</a><a href="#websites">Websites</a><a href="#education">Education</a><a class="nav-resume" href="#resume">Résumé <span aria-hidden="true">↓</span></a>
+      <a href="#ai">AI work</a><a href="#websites">Websites</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#resume">Résumé</a>
     </nav>
   </header>
 
   <main id="main">
     <div class="cover wrap">
       <section class="intro" aria-labelledby="title">
-        <p class="location">Redondo Beach, California</p>
-        <h1 id="title">Production <br>software <span>&amp;</span> <br>applied AI<span>.</span></h1>
-        <p class="blurb">I’m a full-stack engineer and computer science educator. I build the platforms behind 8Bit Academy and Prospect Sports, and the workflows that let local and hosted coding agents work together.</p>
-        <a class="text-link" href="#websites">Explore the websites <span aria-hidden="true">↓</span></a>
+        <h1 id="title">Production software <span>&amp; applied AI</span></h1>
+        <p class="blurb">I’m a full-stack engineer and computer science educator. I build the coding classroom at 8Bit Academy and the software that takes trading cards from artwork to print at Prospect Sports.</p>
+        <a class="text-link" href="#websites">See the websites <span aria-hidden="true">↓</span></a>
       </section>
 
       <section class="ai" id="ai" aria-labelledby="ai-title">
-        <div class="ai-head">
-          <h2 id="ai-title">AI work</h2>
-          <div class="switch" role="tablist" aria-label="AI work" hidden>
-            <button type="button" id="tab-team" role="tab" aria-selected="true" aria-controls="team">Agent teams</button>
-            <button type="button" id="tab-local" role="tab" aria-selected="false" aria-controls="local" tabindex="-1">Local agents</button>
-          </div>
-        </div>
-        <div class="ai-panel" id="team">
-          <img class="sculpture" src="assets/agent-teams.webp" width="1280" height="694" fetchpriority="high" alt="">
-          <h3>Coordinating a team of coding agents</h3>
-          <p>I split engineering work into tasks that agents can take on in parallel. Each agent works in an isolated copy of the code. Tests and an independent review check the changes before I bring them together.</p>
-        </div>
-        <div class="ai-panel" id="local">
-          <img class="sculpture" src="assets/local-agents.webp" width="1280" height="694" loading="lazy" alt="">
-          <h3>Running agents on local hardware</h3>
-          <p>I connect locally hosted coding and review agents to the same repositories and tools as hosted models. A hosted agent can plan a change, a local agent can implement it, and a separate agent can review the result.</p>
-        </div>
+        <h2 id="ai-title">How I work with AI agents</h2>
+        <ol class="workflow" role="list">
+          <li><h3>Plan the change</h3><p>I work with a hosted planning agent to break a software change into independent tasks.</p></li>
+          <li><h3>Build in parallel</h3><p>I run coding agents on local hardware and connect them to the same tools as hosted agents. Each works in an isolated copy of the code.</p></li>
+          <li><h3>Review and merge</h3><p>A separate agent reviews the changes. I use that review and the test results to decide what to merge.</p></li>
+        </ol>
       </section>
     </div>
 
@@ -78,6 +68,31 @@
             </a>
             <p>I develop the storefront and the software behind the cards. The production tools turn layered artwork into review proofs and press-ready files so the same design can travel from screen to print.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="teaching wrap" id="teaching" aria-labelledby="teaching-title">
+        <div class="teaching-copy">
+          <h2 id="teaching-title" class="display">Teaching</h2>
+          <p class="teaching-lead">I give students something they can change, then ask them to explain what happened.</p>
+          <p>At Juni Learning, I taught students ages 6–18, led the JavaScript curriculum, and built an interactive tool for exploring math. At Grand Circus, I taught adults in an evening bootcamp, from their first React exercises through code reviews and full-stack capstones.</p>
+        </div>
+        <div class="lesson" role="group" aria-labelledby="lesson-title">
+          <p class="lesson-source">Adapted from a Grand Circus React lesson</p>
+          <h3 id="lesson-title">How a switch remembers its state</h3>
+          <p class="lesson-intro" id="lesson-help">Flip the switch. The page stores your choice as <code>isOn</code> and uses that value to turn the light on or off.</p>
+          <div class="lesson-example">
+            <input id="lesson-switch" type="checkbox" role="switch" aria-describedby="lesson-help">
+            <label for="lesson-switch" class="lesson-control">
+              <span class="control-track" aria-hidden="true"></span>
+              <span>Light switch</span>
+            </label>
+            <div class="lesson-code"><code>isOn = <b class="when-off">false</b><b class="when-on">true</b></code></div>
+            <div class="lesson-output">
+              <span class="bulb" aria-hidden="true"></span>
+              <span>Light <strong class="when-off">off</strong><strong class="when-on">on</strong></span>
+            </div>
+          </div>
         </div>
       </section>
 
