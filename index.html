@@ -3,116 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Valencia — Software Engineering, Applied AI &amp; Teaching</title>
-  <meta name="description" content="David Valencia builds and runs the websites for 8Bit Academy and Prospect Sports. His work includes trading-card production software, local coding agents, and image generation on Apple silicon.">
-  <meta name="theme-color" content="#161918">
+  <title>David Valencia — Teaching, software &amp; applied AI</title>
+  <meta name="description" content="A small drawing lesson, a glimpse inside trading-card production, and the story of how David Valencia brings teaching and applied AI to the software he builds.">
+  <meta name="theme-color" content="#f8f5ef">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="David Valencia — Software Engineering, Applied AI &amp; Teaching">
-  <meta property="og:description" content="David Valencia’s work on the 8Bit Academy and Prospect Sports websites, trading-card production software, and local AI models for coding and artwork.">
+  <meta property="og:title" content="What happens if I change this? — David Valencia">
+  <meta property="og:description" content="Teaching code, working with local AI, and building the live websites for 8Bit Academy and Prospect Sports.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
-  <meta property="og:image" content="https://davidivalencia.github.io/assets/classroom-workspace.webp">
-  <meta property="og:image:alt" content="A Python Turtle lesson running in the 8Bit Academy classroom">
+  <meta property="og:image" content="https://davidivalencia.github.io/assets/angle-study.webp">
+  <meta property="og:image:alt" content="A drawing made from a series of rotating curves in warm inks on a dark background">
   <link rel="canonical" href="https://davidivalencia.github.io/">
   <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf?v=4">
-  <link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/barlow-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=6">
+  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/resume.css?v=8">
+  <script defer src="assets/angle-study.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast wrap">
-    <div class="identity">
-      <a class="brand" href="#top" aria-label="David Valencia, home">David Valencia</a>
-      <p class="location">Redondo Beach, California</p>
-    </div>
+    <a class="brand" href="#top">David Valencia</a>
     <nav aria-label="Main navigation">
-      <a href="#ai">AI work</a><a href="#websites">Websites</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#resume">Résumé</a>
+      <a href="#ai">AI work</a>
+      <a href="#websites">Websites</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#resume">Résumé</a>
     </nav>
   </header>
-
   <main id="main">
     <section class="cover wrap" aria-labelledby="title">
-      <h1 id="title">Production software <span>&amp; applied AI</span></h1>
-      <div>
-        <p class="blurb">I built and run two live websites, 8Bit Academy and Prospect Sports. I develop the software behind them end to end, from booking and billing lessons to preparing trading cards for print. I also run coding and image models on my own hardware.</p>
-        <a class="text-link" href="#websites">See the live websites <span aria-hidden="true">↓</span></a>
+      <div class="cover-copy">
+        <p class="eyebrow">Teacher &amp; software builder</p>
+        <h1 id="title">What happens<br>if I <em>change this?</em></h1>
+        <p class="intro">It’s my favorite question to hear in a coding lesson. I ask it at my desk in Redondo Beach, too. From here I put local AI models to work and run two websites I built, 8Bit Academy and Prospect Sports.</p>
+        <a class="ink-link" href="#websites">Visit both websites</a>
+      </div>
+      <figure id="angle-study" aria-labelledby="plot-caption">
+        <div class="plot-frame">
+          <img class="plot-fallback" src="assets/angle-study.webp" width="1200" height="900" alt="Overlapping warm-colored loops form a sculptural drawing on a deep purple ground.">
+          <canvas hidden aria-hidden="true"></canvas>
+        </div>
+        <div class="plot-controls" hidden>
+          <label for="turn">Try a different angle</label>
+          <input id="turn" type="range" min="1" max="12" step="0.1" value="3.3" aria-describedby="plot-caption">
+          <output for="turn">3.3°</output>
+        </div>
+        <figcaption id="plot-caption">One hundred ellipses. The angle between them sets the shape.</figcaption>
+        <noscript><p class="static-note">Enable JavaScript to try a different angle.</p></noscript>
+      </figure>
+    </section>
+    <section id="ai" class="feature" aria-labelledby="ai-title">
+      <div class="feature-inner wrap">
+        <div class="feature-copy">
+          <p class="eyebrow">Building with AI</p>
+          <h2 id="ai-title">Before the foil<br><em>catches the light.</em></h2>
+          <p>Tilt a trading card and a flash of foil draws your eye across the artwork. Where should that flash land? At Prospect Sports, I built the software that takes a card from the artist’s original image to the files a printer needs. AI helps separate the artwork into layers, so the artist can still decide which details shine.</p>
+          <p>My Mac is also where I experiment with the art itself. I run FLUX locally and train adapters on captioned artwork to explore what makes a series of images feel like they belong together. When I switch back to writing software, I can hand a change to a hosted planning agent. The system I built splits up the work so local Qwen agents can write different parts of the code in parallel.</p>
+        </div>
+        <figure class="card-study">
+          <img src="assets/cardmaking-study.webp" alt="Three offset print layers in vermilion, cobalt, and navy combine into a baseball player’s swing." width="1254" height="1254" loading="lazy">
+          <figcaption>An illustration of a swing in three layers of ink.</figcaption>
+        </figure>
       </div>
     </section>
-
-    <section class="ai wrap" id="ai" aria-labelledby="ai-title">
-      <h2 class="display" id="ai-title">AI engineering</h2>
-      <ul class="achievements" role="list">
-        <li>
-          <h3>Trading-card production</h3>
-          <p>I built the software that takes a Prospect Sports card from artwork to print files. It uses AI to plan editable layers for finishes like holographic foil, then produces the Photoshop masters, color proofs, and color separations for the printer.</p>
-        </li>
-        <li>
-          <h3>Drawing estimates with Claude</h3>
-          <p>I built a tool that turns architectural drawings in Adobe Illustrator into itemized Excel estimates. Claude helps the estimator identify what to include. My software carries the dimensions and quantities into the pricing workbook and calculates the estimate.</p>
-        </li>
-        <li>
-          <h3>Local coding agents</h3>
-          <p>I run 27B and 35B Qwen models on Apple silicon. I built a system that lets a hosted agent plan a software change and local coding agents implement different parts in parallel. Each agent gets its own Git worktree so they can work on the same codebase at once.</p>
-        </li>
-        <li>
-          <h3>Local image models</h3>
-          <p>I run FLUX on my Mac and train LoRA adapters on captioned artwork to carry a visual style across a series of images. With Stable Diffusion XL, I use pose and face references to direct how an athlete appears in a composition.</p>
-        </li>
-      </ul>
-    </section>
-
-    <div class="paper">
-      <section class="websites wrap" id="websites" aria-labelledby="sites-title">
-        <h2 id="sites-title" class="display">Websites</h2>
-        <div class="products">
-          <article class="product">
-            <a class="product-link" href="https://www.8bit.academy/" aria-labelledby="academy-name academy-domain">
-              <div class="product-image"><img src="assets/classroom-workspace.webp" width="1170" height="710" alt="A sample Python Turtle lesson running in the 8Bit Academy coding classroom" loading="lazy"></div>
-              <div class="product-heading"><h3 id="academy-name">8Bit Academy</h3><span class="out-arrow" aria-hidden="true">↗</span></div>
-              <span class="domain" id="academy-domain">8bit.academy</span>
-            </a>
-            <p>I built the browser-based coding classroom and connected it to scheduling and billing. Students can book a lesson, write and run code during class, and pick up their saved projects at the next session.</p>
-          </article>
-          <article class="product">
-            <a class="product-link" href="https://collectprospect.com/" aria-labelledby="prospect-name prospect-domain">
-              <div class="product-image"><img src="assets/prospect-production.webp" width="1320" height="800" alt="Prospect’s blue and white trading-card box, card, and foil pack" loading="lazy"></div>
-              <div class="product-heading"><h3 id="prospect-name">Prospect Sports</h3><span class="out-arrow" aria-hidden="true">↗</span></div>
-              <span class="domain" id="prospect-domain">collectprospect.com</span>
-            </a>
-            <p>I develop the Shopify storefront for limited-edition athlete cards. Collectors can sign up for upcoming releases, and athletes can submit their stories for a future card.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="teaching wrap" id="teaching" aria-labelledby="teaching-title">
-        <h2 id="teaching-title" class="display">Teaching</h2>
-        <p>As a Senior Instructor II at Juni Learning, I led the JavaScript curriculum, developed Python and machine learning lessons, and taught students ages 6–18. I also built an interactive math tool and helped students prepare for competitive programming.</p>
-      </section>
-
-      <section id="education" class="education wrap" aria-labelledby="education-title">
-        <h2 id="education-title" class="display">Education</h2>
-        <div class="degrees">
-          <article>
-            <div><h3>M.A. in Philosophy</h3><p>University of Colorado Boulder</p><p class="distinction">Commentator, Rocky Mountain Ethics Congress (2020)</p></div>
-            <p class="date">2020–2022</p>
-          </article>
-          <article>
-            <div><h3>B.S. in Business Administration</h3><p>University of Southern California</p><p class="distinction">Marketing concentration · Dean’s Award Scholar</p></div>
-            <p class="date">2009–2013</p>
-          </article>
-        </div>
-      </section>
-    </div>
-
-    <section id="resume" class="resume wrap" aria-labelledby="resume-title">
-      <div id="experience">
-        <h2 id="resume-title" class="display">Résumé</h2>
-        <a class="email" href="mailto:david@8bit.academy">david@8bit.academy</a>
+    <section id="websites" class="websites wrap" aria-labelledby="sites-title">
+      <h2 id="sites-title">Two live <em>websites.</em></h2>
+      <div class="products">
+        <article class="product">
+          <a class="product-link" href="https://www.8bit.academy/" aria-labelledby="academy-name academy-domain">
+            <div class="product-image"><img src="assets/classroom-workspace.webp" width="1170" height="710" alt="A Python lesson and its colorful drawing side by side inside the 8Bit Academy classroom." loading="lazy"></div>
+            <h3 id="academy-name">8Bit Academy</h3>
+            <p>A student ought to be able to come back next week and pick up the drawing they started today. I built 8Bit’s coding classroom around that idea, then connected everything from booking a lesson to paying for it.</p>
+            <span class="ink-link" id="academy-domain">8bit.academy</span>
+          </a>
+        </article>
+        <article class="product">
+          <a class="product-link" href="https://collectprospect.com/" aria-labelledby="prospect-name prospect-domain">
+            <div class="product-image"><img src="assets/prospect-production.webp" width="1320" height="800" alt="A Prospect trading card beside its blue foil pack and white box." loading="lazy"></div>
+            <h3 id="prospect-name">Prospect Sports</h3>
+            <p>An athlete can come to Prospect with a story they’d like to see on a card of their own. I built and run the storefront where they can pitch that idea and collectors can follow the next release.</p>
+            <span class="ink-link" id="prospect-domain">collectprospect.com</span>
+          </a>
+        </article>
       </div>
-      <a class="download" href="assets/david-valencia-resume.pdf?v=4" download="David-Valencia-Resume.pdf">
-        <span>Download résumé <small>PDF · 1 page</small></span><span class="download-arrow" aria-hidden="true">↓</span>
-      </a>
+    </section>
+    <section id="teaching" class="teaching" aria-labelledby="teaching-title">
+      <div class="teaching-inner wrap">
+        <div>
+          <p class="eyebrow">On teaching</p>
+          <h2 id="teaching-title">When to hand back<br><em>the keyboard.</em></h2>
+        </div>
+        <div class="teaching-copy">
+          <p>At Juni Learning, I taught kids writing their first lines of JavaScript and students preparing for programming competitions. Writing lessons for both taught me to pay attention to the question a student was actually asking. Sometimes they needed an explanation. Sometimes they needed another minute to try their idea.</p>
+          <p>That’s why I put <a href="#angle-study">a drawing you can change</a> at the top of this page. I could tell you what turning the curve does. I’d much rather give you the controls and see what you make.</p>
+        </div>
+      </div>
+    </section>
+    <section id="education" class="education wrap" aria-labelledby="education-title">
+      <h2 class="eyebrow" id="education-title">Education</h2>
+      <p>I studied business administration at the University of Southern California and earned my master’s in philosophy at the University of Colorado Boulder.</p>
     </section>
   </main>
+  <footer id="resume">
+    <div id="experience" class="closing wrap">
+      <div>
+        <h2>Get in <em>touch.</em></h2>
+        <a class="email" href="mailto:david@8bit.academy">david@8bit.academy</a>
+      </div>
+      <a class="download" href="assets/david-valencia-resume.pdf?v=4" download="David-Valencia-Resume.pdf">Download résumé <span>1-page PDF</span></a>
+    </div>
+  </footer>
 </body>
 </html>
