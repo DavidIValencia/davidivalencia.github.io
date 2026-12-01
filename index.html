@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David Valencia — Software Engineering, Applied AI &amp; Teaching</title>
-  <meta name="description" content="David Valencia builds production websites, local and hosted coding agents, and AI tools for visual production. Explore his model engineering, evaluation work, and résumé.">
+  <meta name="description" content="David Valencia builds and runs the websites for 8Bit Academy and Prospect Sports. His work includes trading-card production software, local coding agents, and image generation on Apple silicon.">
   <meta name="theme-color" content="#161918">
   <meta property="og:type" content="website">
   <meta property="og:title" content="David Valencia — Software Engineering, Applied AI &amp; Teaching">
-  <meta property="og:description" content="Production software, multi-agent engineering, local inference, and multimodal AI. Redondo Beach, California.">
+  <meta property="og:description" content="David Valencia’s work on the 8Bit Academy and Prospect Sports websites, trading-card production software, and local AI models for coding and artwork.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
   <meta property="og:image" content="https://davidivalencia.github.io/assets/classroom-workspace.webp">
   <meta property="og:image:alt" content="A Python Turtle lesson running in the 8Bit Academy classroom">
@@ -34,8 +34,8 @@
     <section class="cover wrap" aria-labelledby="title">
       <h1 id="title">Production software <span>&amp; applied AI</span></h1>
       <div>
-        <p class="blurb">I build production websites for live tutoring at 8Bit Academy and trading-card releases at Prospect Sports. My AI work includes code-review tools at 8Bit, artwork production at Prospect, and systems for coordinating coding agents across local and hosted models.</p>
-        <a class="text-link" href="#ai">Explore my AI work <span aria-hidden="true">↓</span></a>
+        <p class="blurb">I built and run two live websites, 8Bit Academy and Prospect Sports. I develop the software behind them end to end, from booking and billing lessons to preparing trading cards for print. I also run coding and image models on my own hardware.</p>
+        <a class="text-link" href="#websites">See the live websites <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -43,28 +43,20 @@
       <h2 class="display" id="ai-title">AI engineering</h2>
       <ul class="achievements" role="list">
         <li>
-          <h3>AI-assisted card production</h3>
-          <p>I built Prospect Sports’ engine for turning artwork into editable Photoshop layers, proofs, and CMYK print files. It pairs AI layer planning with independent visual review. In a four-card build, I constrained a model’s edit to its approved region and verified that the layers reconstructed the source exactly, with zero changed pixels outside that region.</p>
+          <h3>Trading-card production</h3>
+          <p>I built the software that takes a Prospect Sports card from artwork to print files. It uses AI to plan editable layers for finishes like holographic foil, then produces the Photoshop masters, color proofs, and color separations for the printer.</p>
         </li>
         <li>
-          <h3>Local and hosted coding agents</h3>
-          <p>I built a system that assigns work to agents based on task dependencies, isolates their changes in Git, and sends the result for independent review. A hosted planner and local Qwen coding agents used it to assemble a multi-file game prototype. I verified that the assembled project launched in Godot.</p>
+          <h3>Drawing estimates with Claude</h3>
+          <p>I built a tool that turns architectural drawings in Adobe Illustrator into itemized Excel estimates. Claude helps the estimator identify what to include. My software carries the dimensions and quantities into the pricing workbook and calculates the estimate.</p>
         </li>
         <li>
-          <h3>Local language model infrastructure</h3>
-          <p>I built a Mac installer that selects model and quantization settings for the available memory. I ran a 35B Qwen coding setup with llama.cpp and tested a 27B Qwen model with MLX on Apple silicon. I measured time to first token, generation speed, and memory pressure to judge which settings were practical for interactive use.</p>
+          <h3>Local coding agents</h3>
+          <p>I run 27B and 35B Qwen models on Apple silicon. I built a system that lets a hosted agent plan a software change and local coding agents implement different parts in parallel. Each agent gets its own Git worktree so they can work on the same codebase at once.</p>
         </li>
         <li>
-          <h3>Image generation and fine-tuning</h3>
-          <p>I trained FLUX.2 LoRA adapters on curated, captioned images and tested controlled generation with SDXL, ControlNet, and InstantID. I used ArcFace embeddings to score likeness on development images, then evaluated the selected checkpoint on held-out references. I retained failed generations as regression cases.</p>
-        </li>
-        <li>
-          <h3>Evaluation across agent runtimes</h3>
-          <p>I built a comparison harness that gives OpenClaw, Hermes, and my own runtime the same tasks, prompts, starting files, and graders. I integrated SWE-bench Lite for code patches and offline GAIA for final answers, then smoke-tested the path from task setup to results reporting with test adapters for all three runtimes.</p>
-        </li>
-        <li>
-          <h3>Claude tools for drawing estimates</h3>
-          <p>I built a Claude skill and local Model Context Protocol (MCP) tools that turn reviewed Adobe Illustrator objects into Excel estimates. A human resolves ambiguous items and a deterministic calculator handles pricing. It matched all 30,576 saved formula values across seven reference workbooks.</p>
+          <h3>Local image models</h3>
+          <p>I run FLUX on my Mac and train LoRA adapters on captioned artwork to carry a visual style across a series of images. With Stable Diffusion XL, I use pose and face references to direct how an athlete appears in a composition.</p>
         </li>
       </ul>
     </section>
@@ -79,7 +71,7 @@
               <div class="product-heading"><h3 id="academy-name">8Bit Academy</h3><span class="out-arrow" aria-hidden="true">↗</span></div>
               <span class="domain" id="academy-domain">8bit.academy</span>
             </a>
-            <p>I built the live tutoring classroom, scheduling, and billing platform. On the engineering side, I integrated OpenAI into the pull-request workflow to review changes to the TypeScript and React codebase.</p>
+            <p>I built the browser-based coding classroom and connected it to scheduling and billing. Students can book a lesson, write and run code during class, and pick up their saved projects at the next session.</p>
           </article>
           <article class="product">
             <a class="product-link" href="https://collectprospect.com/" aria-labelledby="prospect-name prospect-domain">
@@ -87,7 +79,7 @@
               <div class="product-heading"><h3 id="prospect-name">Prospect Sports</h3><span class="out-arrow" aria-hidden="true">↗</span></div>
               <span class="domain" id="prospect-domain">collectprospect.com</span>
             </a>
-            <p>I develop the Shopify storefront for limited-edition athlete cards and test its release pages and purchase flows. Behind the storefront, my card-production tools prepare the artwork for review and print.</p>
+            <p>I develop the Shopify storefront for limited-edition athlete cards. Collectors can sign up for upcoming releases, and athletes can submit their stories for a future card.</p>
           </article>
         </div>
       </section>
