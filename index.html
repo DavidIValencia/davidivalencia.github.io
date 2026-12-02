@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David Valencia — Senior Software Engineer</title>
-  <meta name="description" content="David Valencia is a senior software engineer in Redondo Beach. He built and runs 8Bit Academy’s coding platform and the Prospect Sports storefront and develops production workflows with AI.">
-  <meta name="theme-color" content="#142b3c">
+  <meta name="description" content="David Valencia is a senior software engineer in Redondo Beach. He built 8Bit Academy after six years teaching at Juni and develops production AI systems and the Prospect Sports storefront.">
+  <meta name="theme-color" content="#f8f5ed">
   <meta property="og:type" content="website">
   <meta property="og:title" content="David Valencia — Senior Software Engineer">
-  <meta property="og:description" content="I build and run software for 8Bit Academy and Prospect Sports. My work spans online classrooms, local coding agents, and trading-card production.">
+  <meta property="og:description" content="I built the coding classroom where I teach at 8Bit Academy. Today I run two production websites and build AI systems for creative work and software development.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
-  <meta property="og:image" content="https://davidivalencia.github.io/assets/academy-portfolio.webp">
-  <meta property="og:image:alt" content="The public course guide on the 8Bit Academy website">
+  <meta property="og:image" content="https://davidivalencia.github.io/assets/redondo-coast.webp">
+  <meta property="og:image:alt" content="The pier and surf at Redondo Beach in 1902.">
   <link rel="canonical" href="https://davidivalencia.github.io/">
   <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf?v=4">
-  <link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=10">
+  <link rel="stylesheet" href="assets/resume.css?v=11">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <p>Redondo Beach, California</p>
+      <p class="location">Based in Redondo Beach, California</p>
       <nav aria-label="Main navigation">
         <a href="#ai">AI work</a>
         <a href="#websites">Websites</a>
@@ -33,63 +33,92 @@
   </header>
   <main id="main">
     <section class="profile" aria-labelledby="name">
-      <div class="wrap profile-inner">
-        <div>
-          <h1 id="name">David Valencia</h1>
-          <p class="role">Senior software engineer</p>
-        </div>
-        <div class="intro">
-          <p>I built and run 8Bit Academy’s coding platform and the Prospect Sports storefront. At Prospect I also designed the production software that takes trading cards from original artwork to print files.</p>
-          <p>Before joining Juni Learning, I built e-commerce software at Lyon &amp; Post and a consumer website for Keyo AI. Six years of teaching programming at Juni shaped the classroom I went on to design and build at 8Bit Academy.</p>
-          <a href="mailto:david@8bit.academy">david@8bit.academy</a>
+      <div class="wrap">
+        <div class="cover">
+          <div class="cover-copy">
+            <p class="role">Senior software engineer</p>
+            <h1 id="name">David <em>Valencia</em></h1>
+            <p class="dek">I’m the engineer behind two production websites, 8Bit Academy and Prospect Sports. Today I teach in a coding classroom I built myself and develop the AI systems that help turn original art into trading cards.</p>
+            <a class="cover-link" href="#story">Read my story <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="cover-art">
+            <img src="assets/redondo-coast.webp" width="1620" height="922" alt="Beachgoers in the surf beside Redondo’s wooden pier in 1902." fetchpriority="high">
+            <figcaption><span>The surf and pier, 1902</span><a href="https://lccn.loc.gov/2025662467">Detroit Photographic Co. / Library of Congress</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <div class="work wrap">
-      <section id="ai" aria-labelledby="ai-title">
-        <h2 id="ai-title">Applied AI</h2>
-        <div class="prose">
-          <p>At Prospect Sports, designers need to be able to adjust individual finishes on a card. I designed the production system to use AI for layer planning and to deliver editable Photoshop masters. The same build produces proofs and color separations for the printer.</p>
-          <p>I built a system that coordinates hosted and local models on software projects. A hosted model plans a change, and Qwen coding agents on my Mac implement independent tasks in separate Git worktrees. I also run FLUX locally and train adapters on captioned artwork to give a series of images a consistent style.</p>
-          <p>For estimating work, I connected Claude to Adobe Illustrator. The estimator chooses what to price from the drawing. My software carries the measurements into Excel and applies the pricing rules to produce an itemized estimate.</p>
-        </div>
-      </section>
+    <section id="story" class="story wrap reading" aria-labelledby="story-title">
+      <h2 id="story-title">How I got here</h2>
+      <div class="prose">
+        <p>By the time I joined Juni Learning, I’d already built e-commerce software at Lyon &amp; Post and a consumer website for Keyo AI. At Juni my job was to help someone else turn an idea into a program they understood well enough to change.</p>
+        <p>Six years with those students shaped what I wanted to build next. I had my own ideas about how a coding school should work, from a family signing up for a first lesson to a student coming back to a project they’d been working on for weeks. I built 8Bit Academy around that experience. I still teach there, and I run the platform the school depends on.</p>
+      </div>
+    </section>
 
-      <section id="websites" aria-labelledby="sites-title">
-        <h2 id="sites-title">Websites</h2>
-        <div class="sites">
-          <article>
-            <a class="site" href="https://www.8bit.academy/" aria-labelledby="academy-title academy-url">
-              <img src="assets/academy-portfolio.webp" width="1360" height="900" alt="8Bit Academy’s public course guide open to Guided Tutoring.">
-              <div>
-                <h3 id="academy-title">8Bit Academy</h3>
-                <p>I built the browser-based classroom and integrated recurring lessons, video sessions, and subscription billing. I run the platform on AWS, where I automated deployments and rollbacks.</p>
-                <span class="domain" id="academy-url">8bit.academy</span>
-              </div>
-            </a>
+    <section id="ai" class="ai-band" aria-labelledby="ai-title">
+      <div class="wrap reading">
+        <div class="section-heading">
+          <h2 id="ai-title">My work in AI</h2>
+          <ul class="chapter-links" aria-label="AI stories">
+            <li><a href="#production">Production workflows</a></li>
+            <li><a href="#models">Local models &amp; evaluation</a></li>
+            <li><a href="#agents">Remote agents &amp; skills</a></li>
+          </ul>
+        </div>
+        <div class="ai-stories">
+          <article id="production">
+            <h3>Behind the cards</h3>
+            <p>Prospect Sports brought me back to e-commerce, this time with a hand in making the product itself. Alongside the storefront, I built the AI-assisted production process that takes original trading card art from design through print preparation. An artist can keep shaping the work, and the same system produces the files that go to the printer.</p>
           </article>
-          <article>
-            <a class="site" href="https://collectprospect.com/" aria-labelledby="prospect-title prospect-url">
-              <img src="assets/prospect-production.webp" width="1320" height="800" alt="Prospect’s blue foil pack, trading card, and presentation box.">
-              <div>
-                <h3 id="prospect-title">Prospect Sports</h3>
-                <p>I built and maintain the Shopify storefront for limited-edition athlete cards, where collectors can follow releases and athletes can apply to appear in a series.</p>
-                <span class="domain" id="prospect-url">collectprospect.com</span>
-              </div>
-            </a>
+          <article id="models">
+            <h3>Working with local AI</h3>
+            <p>I install and run language and image models on my own hardware. For creative work, I’ve adapted image models to give a series of illustrations a consistent style. For software development, I’ve built workflows where local coding agents and hosted models work together on a project.</p>
+            <p>To choose between coding agents, I built a test environment where each one gets the same project and the same assignment. I can compare the software they produce before I decide which agent I want working on my next build.</p>
+          </article>
+          <article id="agents">
+            <h3>Working with agents remotely</h3>
+            <p>When I started giving agents longer assignments, I needed the work to carry on after I closed my laptop. I built a remote workspace where agents can work on different parts of a project in parallel. I can pick up where I left off from another machine, even after an interrupted session.</p>
+            <p>I write reusable skills for the processes I’ve built end to end. One grew out of an estimating project. I connected the design work to the pricing work, then packaged the workflow as a skill someone else could install and use to turn their own drawings into estimates.</p>
           </article>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section id="websites" class="websites wrap" aria-labelledby="sites-title">
+      <h2 id="sites-title">Websites</h2>
+      <div class="sites">
+        <article>
+          <a class="site" href="https://www.8bit.academy/" aria-labelledby="academy-title academy-url">
+            <img src="assets/academy-portfolio.webp" width="1360" height="900" alt="The guided tutoring course at 8Bit Academy." loading="lazy">
+            <div>
+              <h3 id="academy-title">8Bit Academy</h3>
+              <p>My online coding school. I built and operate the platform that brings students, families, and instructors together for live lessons.</p>
+              <span class="domain" id="academy-url">8bit.academy <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a class="site" href="https://collectprospect.com/" aria-labelledby="prospect-title prospect-url">
+            <img src="assets/prospect-production.webp" width="1320" height="800" alt="Prospect’s blue foil pack, athlete card packaging, and presentation box." loading="lazy">
+            <div>
+              <h3 id="prospect-title">Prospect Sports</h3>
+              <p>The storefront I built for a series of limited-edition athlete cards. Collectors can follow upcoming releases, and athletes can apply to be featured.</p>
+              <span class="domain" id="prospect-url">collectprospect.com <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
 
     <div class="background">
       <div class="wrap background-inner">
         <section id="teaching" aria-labelledby="teaching-title">
-          <h2 id="teaching-title">Teaching &amp; curriculum</h2>
+          <h2 id="teaching-title">Teaching</h2>
           <div class="prose">
-            <p>As a Senior Instructor II at Juni Learning, I led the JavaScript curriculum and developed Python and machine learning lessons. I taught first-time programmers and coached students preparing for the USA Computing Olympiad.</p>
-            <p>That teaching experience informed how I built 8Bit’s editor. Students often work on the same project across several lessons. I built in autosave and version recovery so they can try a different approach today and still get back to last week’s working code.</p>
+            <p>At Juni I taught kids writing their first programs and coached students preparing for the USA Computing Olympiad. What I love about teaching is figuring out when a student needs a clearer explanation and when to give them room to follow an idea I wouldn’t have thought of.</p>
+            <p>Leading Juni’s JavaScript curriculum gave me a chance to shape lessons beyond my own classroom. I also developed lessons in Python and machine learning. I still teach at 8Bit, so I get to see how the choices I make as an engineer feel to the person on the other side of the screen.</p>
           </div>
         </section>
         <section id="education" aria-labelledby="education-title">
