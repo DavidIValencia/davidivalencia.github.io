@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Valencia — Software Engineer &amp; Educator</title>
-  <meta name="description" content="David Valencia is a software engineer and computer science educator in Redondo Beach. He builds the websites for 8Bit Academy and Prospect Sports and works with local AI models.">
+  <title>David Valencia — Senior Software Engineer</title>
+  <meta name="description" content="David Valencia is a senior software engineer in Redondo Beach. He built and runs 8Bit Academy’s coding platform and the Prospect Sports storefront and develops production workflows with AI.">
   <meta name="theme-color" content="#142b3c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="David Valencia — Software Engineer &amp; Educator">
-  <meta property="og:description" content="My work in applied AI, online education, and trading-card production at 8Bit Academy and Prospect Sports.">
+  <meta property="og:title" content="David Valencia — Senior Software Engineer">
+  <meta property="og:description" content="I build and run software for 8Bit Academy and Prospect Sports. My work spans online classrooms, local coding agents, and trading-card production.">
   <meta property="og:url" content="https://davidivalencia.github.io/">
   <meta property="og:image" content="https://davidivalencia.github.io/assets/academy-portfolio.webp">
   <meta property="og:image:alt" content="The public course guide on the 8Bit Academy website">
@@ -16,7 +16,7 @@
   <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf?v=4">
   <link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=9">
+  <link rel="stylesheet" href="assets/resume.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +36,11 @@
       <div class="wrap profile-inner">
         <div>
           <h1 id="name">David Valencia</h1>
-          <p class="role">Software engineer &amp; educator</p>
+          <p class="role">Senior software engineer</p>
         </div>
         <div class="intro">
-          <p>I spent six years teaching programming at Juni Learning before building 8Bit Academy’s online classroom. I run that platform today. At Prospect Sports, I built the storefront I now manage and the AI software we use to prepare trading cards for print.</p>
+          <p>I built and run 8Bit Academy’s coding platform and the Prospect Sports storefront. At Prospect I also designed the production software that takes trading cards from original artwork to print files.</p>
+          <p>Before joining Juni Learning, I built e-commerce software at Lyon &amp; Post and a consumer website for Keyo AI. Six years of teaching programming at Juni shaped the classroom I went on to design and build at 8Bit Academy.</p>
           <a href="mailto:david@8bit.academy">david@8bit.academy</a>
         </div>
       </div>
@@ -49,9 +50,9 @@
       <section id="ai" aria-labelledby="ai-title">
         <h2 id="ai-title">Applied AI</h2>
         <div class="prose">
-          <p>I run Qwen coding models on my Mac. To put several agents to work on the same project, I built a system that pairs a hosted planning model with local coding agents. Each agent implements its part of a change in a separate Git worktree. For image generation, I run FLUX locally and train adapters on captioned artwork to give a series a consistent visual style.</p>
-          <p>At Prospect Sports, the card designer needs to be able to edit the art after a model has worked on it. I built a production system that uses AI to plan the artwork layers, gives the designer an editable Photoshop file, and produces proofs and color separations for the printer.</p>
-          <p>Another tool I built connects Claude to Adobe Illustrator. An estimator chooses the parts of a drawing to price, and the software turns those measurements into an itemized Excel estimate.</p>
+          <p>At Prospect Sports, designers need to be able to adjust individual finishes on a card. I designed the production system to use AI for layer planning and to deliver editable Photoshop masters. The same build produces proofs and color separations for the printer.</p>
+          <p>I built a system that coordinates hosted and local models on software projects. A hosted model plans a change, and Qwen coding agents on my Mac implement independent tasks in separate Git worktrees. I also run FLUX locally and train adapters on captioned artwork to give a series of images a consistent style.</p>
+          <p>For estimating work, I connected Claude to Adobe Illustrator. The estimator chooses what to price from the drawing. My software carries the measurements into Excel and applies the pricing rules to produce an itemized estimate.</p>
         </div>
       </section>
 
@@ -63,7 +64,7 @@
               <img src="assets/academy-portfolio.webp" width="1360" height="900" alt="8Bit Academy’s public course guide open to Guided Tutoring.">
               <div>
                 <h3 id="academy-title">8Bit Academy</h3>
-                <p>Students write and run code in the browser during live lessons. Tutors and families use the same platform to schedule sessions and manage payments.</p>
+                <p>I built the browser-based classroom and integrated recurring lessons, video sessions, and subscription billing. I run the platform on AWS, where I automated deployments and rollbacks.</p>
                 <span class="domain" id="academy-url">8bit.academy</span>
               </div>
             </a>
@@ -73,7 +74,7 @@
               <img src="assets/prospect-production.webp" width="1320" height="800" alt="Prospect’s blue foil pack, trading card, and presentation box.">
               <div>
                 <h3 id="prospect-title">Prospect Sports</h3>
-                <p>A Shopify storefront for limited-edition athlete cards. Collectors can follow upcoming releases, and athletes can apply to appear in a series.</p>
+                <p>I built and maintain the Shopify storefront for limited-edition athlete cards, where collectors can follow releases and athletes can apply to appear in a series.</p>
                 <span class="domain" id="prospect-url">collectprospect.com</span>
               </div>
             </a>
@@ -85,10 +86,10 @@
     <div class="background">
       <div class="wrap background-inner">
         <section id="teaching" aria-labelledby="teaching-title">
-          <h2 id="teaching-title">Teaching</h2>
+          <h2 id="teaching-title">Teaching &amp; curriculum</h2>
           <div class="prose">
-            <p>At Juni Learning I taught students ages six to eighteen. Some were writing their first programs. Others were preparing for the USA Computing Olympiad. I also led Juni’s JavaScript curriculum and wrote lessons in Python and machine learning.</p>
-            <p>One thing I wanted students to have at 8Bit was a project they could keep working on between lessons. The classroom saves their files and earlier versions, so the next session can start with the code they wrote last week.</p>
+            <p>As a Senior Instructor II at Juni Learning, I led the JavaScript curriculum and developed Python and machine learning lessons. I taught first-time programmers and coached students preparing for the USA Computing Olympiad.</p>
+            <p>That teaching experience informed how I built 8Bit’s editor. Students often work on the same project across several lessons. I built in autosave and version recovery so they can try a different approach today and still get back to last week’s working code.</p>
           </div>
         </section>
         <section id="education" aria-labelledby="education-title">

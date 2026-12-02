@@ -53,6 +53,7 @@ h1 { font-size: clamp(3.5rem, 6.3vw, 6.2rem); line-height: 1; letter-spacing: -.
 .role { margin-top: .7rem; color: #a8d4d6; font-size: clamp(1.16rem, 1.7vw, 1.65rem); letter-spacing: -.025em; }
 .intro { max-width: 50ch; }
 .intro p { font-size: clamp(1.1rem, 1.4vw, 1.33rem); line-height: 1.58; color: #f1f3ef; }
+.intro p + p { margin-top: .85rem; }
 .intro a { display: inline-block; margin-top: 1rem; color: #b4dce0; font-size: .965rem; }
 .work, .background-inner { padding-block: var(--space); align-items: start; }
 h2 { font-size: clamp(2.5rem, 3.8vw, 3.85rem); line-height: 1.02; letter-spacing: -.048em; }
