@@ -4,7 +4,6 @@
   const skip = document.querySelector('.skip');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const paperTint = themeColor.content;
   const mobileHeader = matchMedia('(max-width: 46rem), (pointer: coarse)');
   const colors = {
     '--ribbon-deep': '#862208',
@@ -82,8 +81,10 @@
       reflection.append(svgNode('stop', {offset, 'stop-color': 'var(--ribbon-glint)', 'stop-opacity': opacity}));
     }
     defs.append(clip, reflection);
+    const bleed = active.clientHeight;
     const sheen = svgNode('rect', {
-      width: '100%', height: '100%', fill: 'url(#' + reflection.id + ')', 'clip-path': 'url(#' + clip.id + ')'
+      y: -bleed, width: '100%', height: svg.viewBox.baseVal.height + 2 * bleed,
+      fill: 'url(#' + reflection.id + ')', 'clip-path': 'url(#' + clip.id + ')'
     });
     surface.parentNode.append(sheen);
     return {period, surface, base: gradientFor(surface), ribs: gradientFor(ribs), reflection, clip, sheen};
@@ -172,7 +173,8 @@
   }
 
   function syncBrowserTint() {
-    themeColor.content = mobileHeader.matches && active.id === 'ai' ? themeColor.dataset.aiMobile : paperTint;
+    // On a direct link, the selected chapter is known before the browser paints :target.
+    themeColor.content = getComputedStyle(active).getPropertyValue('--browser-tint').trim();
   }
 
   function selectSection() {

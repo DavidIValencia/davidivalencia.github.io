@@ -8,7 +8,8 @@
 :root {
   --paper: #fff7e9;
   --ink: #2b1c17;
-  --ai-copper: #8f4225;
+  --browser-tint: var(--paper);
+  --chapter-focus: #a34d28;
   --mast-height: calc(3.25rem + env(safe-area-inset-top, 0px));
   --nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
   --edge: clamp(1.3rem, 5vw, 6.5rem);
@@ -101,7 +102,7 @@ main {
   position: absolute;
   inset: 0;
   overflow: hidden auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
   visibility: hidden;
 }
 .chapter:target, main:not(:has(> .chapter:target)) > #me {
@@ -112,7 +113,6 @@ main {
 .page-layout {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   min-height: 100%;
 }
 body:has(#ai:target) { --tone: #f16426; --type: #26160e; }
@@ -171,11 +171,12 @@ h3 {
   line-height: 1.08;
   letter-spacing: -.043em;
 }
-.art-space { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.art-space { position: absolute; inset: 0; pointer-events: none; }
 .ribbon {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 .domain, .email { overflow-wrap: anywhere; font-weight: 650; }
 .copy p:has(+ .domain), .copy p:has(+ .email) { margin-bottom: .8rem; }
@@ -225,24 +226,46 @@ h3 {
   .chapters-nav a { font-size: .79rem; }
 }
 
-@media (max-width: 46rem), (pointer: coarse) {
-  :root:has(#ai:target), body:has(#ai:target), body:has(#ai:target) .mast {
-    background-color: var(--ai-copper);
+@media (forced-colors: none) {
+  :is(#me, #websites, #teaching):focus-visible {
+    outline-color: transparent;
+    box-shadow: inset 3px 0 var(--chapter-focus);
   }
-  body:has(#ai:target) .mast {
+  body:not(:has(:is(#ai, #resume):target)) a:focus-visible { outline-color: var(--chapter-focus); }
+}
+
+@media (max-width: 46rem), (pointer: coarse) {
+  :root, #me { --browser-tint: #edcfad; }
+  :root { background-color: var(--browser-tint); }
+  :root:has(#websites:target), #websites { --browser-tint: #f1d8bb; }
+  :root:has(#teaching:target), #teaching { --browser-tint: #e6bf96; }
+  :root:has(#ai:target), #ai {
+    --browser-tint: #8f4225;
+    --mast-blend: 1.05rem;
+  }
+  :root:has(#resume:target), #resume { --browser-tint: var(--paper); }
+  body:not(:has(#resume:target)), body:not(:has(#resume:target)) .mast {
+    background-color: var(--browser-tint);
+  }
+  body:not(:has(#resume:target)) .mast {
     border-bottom-color: var(--tone);
   }
-  /* Give mobile browsers a solid top-edge tint, then blend into the reading surface. */
-  body:has(#ai:target) .mast::before {
+  /* Carry the solid browser tint through the safe area and fade it into the chapter. */
+  body:not(:has(#resume:target)) .mast::before {
     content: "";
     position: absolute;
     z-index: -1;
     inset: env(safe-area-inset-top, 0px) 0 0;
-    background: linear-gradient(to bottom, transparent, var(--tone) 1.05rem);
+    background: linear-gradient(to bottom, transparent, var(--tone) var(--mast-blend, 100%));
     pointer-events: none;
   }
-  #ai:focus-visible {
-    outline-color: transparent;
-    box-shadow: inset 3px 0 #743116;
+  body:not(:has(:is(#ai, #resume):target)) a {
+    -webkit-tap-highlight-color: rgb(163 77 40 / 18%);
+  }
+  @media (forced-colors: none) {
+    #ai:focus-visible {
+      outline-color: transparent;
+      box-shadow: inset 3px 0 #743116;
+    }
   }
 }

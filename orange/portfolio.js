@@ -146,10 +146,15 @@
     const height = section.querySelector('.page-layout').offsetHeight;
     const { width, period } = shape;
     const axis = compact ? mobileSpine(banks, width, height) : shape.desktopAxis;
-    // Include passage boundaries in the spline itself, even across a short phone crossover.
-    const knots = new Set([0, height]);
+    // Paint a screen beyond each end, in the same coordinates as the text wrap.
+    const bleed = section.clientHeight;
+    const knots = new Set([-bleed, 0, height, height + bleed]);
     const stride = compact ? 30 : Math.round(period / 23);
     for (let y = stride; y < height; y += stride) knots.add(y);
+    for (let y = stride; y < bleed; y += stride) {
+      knots.add(-y);
+      knots.add(height + y);
+    }
     if (compact) for (const bank of banks) { knots.add(bank.top); knots.add(bank.bottom); }
     const forward = [...knots].sort((a, b) => a - b);
     const backward = forward.slice().reverse();
