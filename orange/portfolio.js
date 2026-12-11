@@ -12,9 +12,9 @@
     return node;
   }
 
-  function geometry(section, width, compact) {
+  function geometry(section, width, compact, readingHeight) {
     const phase = phases[section.id];
-    const period = compact ? clamp(400, width * 1.18, 710) : clamp(620, section.clientHeight + width * .14, 1080);
+    const period = compact ? clamp(400, width * 1.18, 710) : clamp(620, readingHeight + width * .14, 1080);
     const breadth = compact ? width * .205 : Math.min(334, width * .225);
     const gutter = compact ? clamp(12, .032 * width, 20) : clamp(20, .027 * width, 48);
 
@@ -216,13 +216,15 @@
   }
 
   const sections = [...document.querySelectorAll('.chapter')];
+  const navigation = document.querySelector('.chapters-nav');
   const sizes = new WeakMap();
   function fit(section, force = false) {
     const layout = section.querySelector('.page-layout');
     const compact = getComputedStyle(layout.querySelector('.spread')).display === 'block';
-    const size = section.clientWidth + '/' + section.clientHeight + '/' + compact;
+    const readingHeight = section.clientHeight - navigation.offsetHeight;
+    const size = [section.clientWidth, section.clientHeight, readingHeight, compact].join('/');
     if (!force && sizes.get(section) === size) return;
-    const shape = geometry(section, layout.clientWidth, compact);
+    const shape = geometry(section, layout.clientWidth, compact, readingHeight);
     layout.classList.add('shaped');
     const banks = [...layout.querySelectorAll('.passage')].map((p, i) => fitPassage(p, shape, compact, i));
     draw(section, shape, banks, compact);
@@ -245,6 +247,8 @@
   });
   document.querySelectorAll('.copy').forEach(copy => observer.observe(copy));
   narrow.addEventListener('change', resize);
-  window.addEventListener('resize', resize);
+  const viewportObserver = new ResizeObserver(resize);
+  viewportObserver.observe(navigation, {box: 'border-box'});
+  sections.forEach(section => viewportObserver.observe(section));
   document.fonts.ready.then(() => sections.forEach(section => fit(section, true)));
 })();

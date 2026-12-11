@@ -12,7 +12,10 @@
   --chapter-focus: #a34d28;
   --mast-height: calc(3.25rem + env(safe-area-inset-top, 0px));
   --nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  --footer-fade: .75rem;
   --edge: clamp(1.3rem, 5vw, 6.5rem);
+  --left-edge: max(var(--edge), env(safe-area-inset-left, 0px));
+  --right-edge: max(var(--edge), env(safe-area-inset-right, 0px));
   --display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--ink);
@@ -28,13 +31,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip {
   position: fixed;
   top: .5rem;
-  left: var(--edge);
+  left: var(--left-edge);
   z-index: 5;
   padding: .6rem 1rem;
   background: var(--paper);
   transform: translateY(-160%);
 }
-.skip:focus { transform: none; }
+.skip:focus { top: calc(.5rem + env(safe-area-inset-top, 0px)); transform: none; }
 
 .mast, .chapters-nav {
   position: fixed;
@@ -42,7 +45,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   z-index: 3;
   display: flex;
   align-items: center;
-  padding-inline: var(--edge);
+  padding-inline: var(--left-edge) var(--right-edge);
 }
 .mast {
   top: 0;
@@ -62,9 +65,16 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   height: var(--nav-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   gap: clamp(1.25rem, 3vw, 3.6rem);
-  color: var(--ink);
-  background: var(--paper);
-  border-top: 1px solid #bfad9f;
+  color: var(--type);
+  pointer-events: none;
+}
+.chapters-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 env(safe-area-inset-bottom, 0px);
+  color: var(--nav-wash, var(--tone));
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, currentColor 72%, transparent) 34% 66%, transparent);
+  pointer-events: none;
 }
 .chapters-nav a {
   position: relative;
@@ -73,6 +83,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   height: 100%;
   text-decoration: none;
   white-space: nowrap;
+  pointer-events: auto;
   font-size: clamp(.82rem, 1.15vw, 1rem);
   font-weight: 680;
 }
@@ -83,16 +94,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   width: 100%;
   height: 2px;
   content: "";
-  background: #c53b10;
+  background: var(--nav-accent, #993910);
+  box-shadow: 0 0 0 1px var(--tone);
   transform: scaleX(0);
   transform-origin: left;
 }
 .chapters-nav a[aria-current="location"]::after { transform: scaleX(1); }
-.chapters-nav a:hover, .chapters-nav a:focus-visible { color: #96310f; }
+.chapters-nav a:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .chapters-nav a:not([aria-current]):hover { text-decoration: underline; }
+}
 
 main {
   position: fixed;
-  inset: var(--mast-height) 0 var(--nav-height);
+  inset: var(--mast-height) 0 0;
   isolation: isolate;
   overflow: clip;
   background: var(--tone);
@@ -102,6 +117,7 @@ main {
   position: absolute;
   inset: 0;
   overflow: hidden auto;
+  scroll-padding-bottom: calc(var(--nav-height) + var(--footer-fade) + 4px);
   overscroll-behavior: none;
   visibility: hidden;
 }
@@ -112,13 +128,30 @@ main {
 .chapter:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .page-layout {
   position: relative;
+  display: flex;
+  flex-direction: column;
   isolation: isolate;
   min-height: 100%;
 }
-body:has(#ai:target) { --tone: #f16426; --type: #26160e; }
+/* Reserve the footer in the reading flow. Its sticky surface shields links in
+   the copy, lets swipes reach the chapter, and sits underneath the moving art. */
+.page-layout::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  margin-top: calc(-1 * var(--footer-fade));
+  height: calc(var(--nav-height) + var(--footer-fade));
+  color: var(--tone);
+  background: linear-gradient(to bottom, transparent, currentColor var(--footer-fade));
+}
+body:has(#ai:target) { --tone: #f16426; --type: #26160e; --nav-accent: #63270f; --chapter-focus: #743116; }
 body:has(#websites:target) { --tone: #fff9ef; }
 body:has(#teaching:target) { --tone: #fae6ca; }
-body:has(#resume:target) { --tone: #c74312; --type: #fff9eb; }
+body:has(#resume:target) {
+  --tone: #c74312; --type: #fff9eb;
+  --nav-accent: var(--type); --nav-wash: #802c15; --chapter-focus: #ffcf9c;
+}
 .chapter { --ribbon-deep: #8d2f13; --ribbon-mid: #f26a26; --ribbon-light: #ffac66; --ribbon-glint: #ffdeb3; }
 #ai { --ribbon-deep: #ae6036; --ribbon-mid: #ebae71; --ribbon-light: #ffdfaf; --ribbon-glint: #fff5db; }
 #websites { --ribbon-deep: #983316; --ribbon-mid: #eb6a30; --ribbon-light: #ffa25c; --ribbon-glint: #ffcd98; }
@@ -126,7 +159,8 @@ body:has(#resume:target) { --tone: #c74312; --type: #fff9eb; }
 #resume { --ribbon-deep: #aa603a; --ribbon-mid: #e6a575; --ribbon-light: #ffdaac; --ribbon-glint: #fff3d5; }
 .words {
   position: relative;
-  padding: clamp(3.5rem, 9vh, 7rem) var(--edge) clamp(3.5rem, 8vh, 7rem);
+  flex: 1 0 auto;
+  padding: clamp(3.5rem, 9vh, 7rem) var(--right-edge) clamp(3.5rem, 8vh, 7rem) var(--left-edge);
 }
 :is(#me, #resume) .words { padding-top: clamp(4rem, 18vh, 14rem); }
 .spread { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -171,7 +205,7 @@ h3 {
   line-height: 1.08;
   letter-spacing: -.043em;
 }
-.art-space { position: absolute; inset: 0; pointer-events: none; }
+.art-space { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 .ribbon {
   display: block;
   width: 100%;
@@ -198,13 +232,14 @@ h3 {
 
 @media (prefers-reduced-motion: no-preference) {
   .mast, main { transition: background-color .45s, color .35s; }
-  body.ink-cut main, body.ink-cut .mast { transition: none; }
+  .page-layout::after, .chapters-nav::before { transition: color .45s; }
+  body.ink-cut :is(main, .mast), body.ink-cut .chapters-nav::before, body.ink-cut .page-layout::after { transition: none; }
   .chapters-nav a::after { transition: transform .26s ease-out; }
 }
 @media (max-width: 46rem) {
   :root { --mast-height: calc(2.75rem + env(safe-area-inset-top, 0px)); --nav-height: calc(3.25rem + env(safe-area-inset-bottom, 0px)); }
   :root { --edge: clamp(1rem, 4vw, 2.1rem); }
-  .words, :is(#me, #resume) .words { padding: clamp(2.2rem, 8vw, 3.8rem) var(--edge) clamp(3.2rem, 12vw, 5rem); }
+  .words, :is(#me, #resume) .words { padding: clamp(2.2rem, 8vw, 3.8rem) var(--right-edge) clamp(3.2rem, 12vw, 5rem) var(--left-edge); }
   .spread { display: block; }
   .spread + .spread, .passage + .passage { margin-top: clamp(3.5rem, 17vw, 6rem); }
   h1 { font-size: clamp(2.8rem, 11.6vw, 5rem); }
@@ -222,16 +257,22 @@ h3 {
   .mast { font-size: .78rem; }
 }
 @media (max-width: 24rem) {
-  .chapters-nav { padding-inline: .7rem; gap: .2rem; }
+  .chapters-nav { padding-inline: max(.7rem, env(safe-area-inset-left, 0px)) max(.7rem, env(safe-area-inset-right, 0px)); gap: .2rem; }
   .chapters-nav a { font-size: .79rem; }
 }
 
 @media (forced-colors: none) {
-  :is(#me, #websites, #teaching):focus-visible {
+  .chapter:focus-visible {
     outline-color: transparent;
     box-shadow: inset 3px 0 var(--chapter-focus);
   }
   body:not(:has(:is(#ai, #resume):target)) a:focus-visible { outline-color: var(--chapter-focus); }
+}
+@media (forced-colors: active) {
+  .art-space { visibility: hidden; }
+  .chapters-nav { background: Canvas; }
+  .chapters-nav::before { display: none; }
+  .chapters-nav a[aria-current] { text-decoration: underline; }
 }
 
 @media (max-width: 46rem), (pointer: coarse) {
@@ -261,11 +302,5 @@ h3 {
   }
   body:not(:has(:is(#ai, #resume):target)) a {
     -webkit-tap-highlight-color: rgb(163 77 40 / 18%);
-  }
-  @media (forced-colors: none) {
-    #ai:focus-visible {
-      outline-color: transparent;
-      box-shadow: inset 3px 0 #743116;
-    }
   }
 }
