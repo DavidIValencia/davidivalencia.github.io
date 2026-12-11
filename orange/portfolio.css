@@ -125,63 +125,59 @@ body:has(#resume:target) { --tone: #c74312; --type: #fff9eb; }
 #resume { --ribbon-deep: #aa603a; --ribbon-mid: #e6a575; --ribbon-light: #ffdaac; --ribbon-glint: #fff3d5; }
 .words {
   position: relative;
-  margin-left: var(--edge);
-  padding-bottom: clamp(3.4rem, 6vw, 7rem);
+  padding: clamp(3.5rem, 9vh, 7rem) var(--edge) clamp(3.5rem, 8vh, 7rem);
 }
-.intro { padding-top: clamp(3rem, 7.5vh, 6rem); }
-:is(#me, #resume) .intro { padding-top: clamp(3rem, 12vh, 11rem); }
-.wrap { float: right; width: 100%; pointer-events: none; }
-.page-layout:not(.shaped) .words { margin-right: var(--edge); max-width: 43rem; }
+:is(#me, #resume) .words { padding-top: clamp(4rem, 18vh, 14rem); }
+.spread { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.spread + .spread { margin-top: clamp(2.8rem, 8vh, 6rem); }
+.passage { position: relative; align-self: start; grid-row: 1; }
+.left { grid-column: 1 / 10; }
+.right { grid-column: 4 / -1; margin-top: clamp(1.8rem, 7vh, 5.5rem); }
+.page-layout:not(.shaped) .left { grid-column: 1 / 6; }
+.page-layout:not(.shaped) .right { grid-column: 7 / -1; }
+.shaped .passage { height: var(--passage-height, auto); overflow: hidden; clip-path: var(--bank); }
+.copy { padding-block: 1px 3px; }
+.wrap {
+  float: right;
+  width: 100%;
+  pointer-events: none;
+}
+.right .wrap { float: left; }
 h1, h2, h3 { font-family: var(--display); }
 h1, h2 {
-  font-size: clamp(4.8rem, 7.7vw, 8.75rem);
-  line-height: .93;
-  letter-spacing: -.053em;
-  word-spacing: .045em;
+  font-size: clamp(4rem, 7.5vw, 8.2rem);
+  line-height: .94;
+  letter-spacing: -.061em;
   font-weight: 620;
 }
-h1 { font-size: clamp(5.5rem, 9vw, 10.5rem); }
+h1 { font-size: clamp(4.55rem, 8.3vw, 9.5rem); }
 h1 span, h2 span { display: block; }
-.role { margin-top: 1.25rem; font-size: clamp(1.07rem, 1.55vw, 1.45rem); font-weight: 650; }
-.lead {
-  margin-top: clamp(1.3rem, 2vw, 2.2rem);
-  font-size: clamp(1.16rem, 1.5vw, 1.45rem);
+.role { margin-top: 1.4rem; font-size: clamp(1.05rem, 1.45vw, 1.45rem); font-weight: 650; }
+.copy p { font-size: clamp(1.02rem, 1.18vw, 1.2rem); line-height: 1.57; }
+.copy p + p { margin-top: 1rem; }
+.copy .role { font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.35; }
+.copy .lead {
+  font-size: clamp(1.2rem, 1.62vw, 1.6rem);
   font-weight: 530;
-  line-height: 1.42;
-  letter-spacing: -.024em;
+  line-height: 1.38;
+  letter-spacing: -.027em;
 }
-.detail { margin-top: 1.2rem; }
-.detail p {
-  font-size: clamp(1.03rem, 1.16vw, 1.17rem);
-  line-height: 1.58;
-}
-.prose p + p { margin-top: .9rem; }
-.detail h3 {
-  font-size: clamp(1.45rem, 2vw, 2.15rem);
+h2 + .lead { margin-top: 1.5rem; }
+h3 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.48rem, 2.3vw, 2.45rem);
   font-weight: 620;
-  line-height: 1.12;
-  letter-spacing: -.032em;
+  line-height: 1.08;
+  letter-spacing: -.043em;
 }
-.prose h3, .sites article, .credentials {
-  margin-top: 1.8rem;
-}
-.prose h3::before, .sites article::before, .credentials::before {
-  content: "";
-  display: block;
-  width: var(--rule-width, 4rem);
-  height: 1px;
-  background: color-mix(in srgb, currentColor 35%, transparent);
-  margin-bottom: 1.15rem;
-}
-.prose h3 + p, .sites h3 + p { margin-top: .6rem; }
 .art-space { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .ribbon {
   display: block;
   width: 100%;
   height: 100%;
 }
-.domain, .email { display: inline-block; padding-block: .45rem; font-weight: 650; }
-.domain { margin-top: .2rem; }
+.domain, .email { overflow-wrap: anywhere; font-weight: 650; }
+.copy p:has(+ .domain), .copy p:has(+ .email) { margin-bottom: .8rem; }
 .domain:hover, .email:hover { text-decoration-thickness: 2px; }
 .download {
   display: inline-flex;
@@ -196,8 +192,7 @@ h1 span, h2 span { display: block; }
 }
 .download span { font-size: .84rem; font-weight: 500; }
 .download:hover { background: #fff; }
-.credentials p { margin-top: .85rem; }
-.email { margin-top: 1rem; }
+.copy .download { margin-top: 1.35rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mast, main { transition: background-color .45s, color .35s; }
@@ -206,18 +201,25 @@ h1 span, h2 span { display: block; }
 }
 @media (max-width: 46rem) {
   :root { --mast-height: calc(2.75rem + env(safe-area-inset-top, 0px)); --nav-height: calc(3.25rem + env(safe-area-inset-bottom, 0px)); }
-  .intro, :is(#me, #resume) .intro { padding-top: clamp(2rem, 7vw, 3.5rem); }
-  .words { padding-bottom: 2.8rem; }
-  h1, h2 { font-size: clamp(3.45rem, 11.4vw, 5.5rem); line-height: .98; }
-  h1 span, h2 span { display: inline; }
-  .role { margin-top: .9rem; }
-  .lead { margin-top: 1rem; }
+  :root { --edge: clamp(1rem, 4vw, 2.1rem); }
+  .words, :is(#me, #resume) .words { padding: clamp(2.2rem, 8vw, 3.8rem) var(--edge) clamp(3.2rem, 12vw, 5rem); }
+  .spread { display: block; }
+  .spread + .spread, .passage + .passage { margin-top: clamp(3.5rem, 17vw, 6rem); }
+  h1 { font-size: clamp(2.8rem, 11.6vw, 5rem); }
+  h2 { font-size: clamp(2.55rem, 10.5vw, 4.6rem); }
+  h1 span, h2 span { display: block; }
+  .copy .lead { font-size: clamp(1.13rem, 4.7vw, 1.45rem); }
+  .copy .role { margin-top: .8rem; }
+  .download {
+    display: inline-block;
+    max-width: clamp(7.3rem, 39vw, 12rem);
+    padding: .72rem .8rem;
+  }
+  .download span { display: block; margin-top: .2rem; }
   .chapters-nav { gap: .4rem; justify-content: space-between; }
   .mast { font-size: .78rem; }
 }
 @media (max-width: 24rem) {
   .chapters-nav { padding-inline: .7rem; gap: .2rem; }
   .chapters-nav a { font-size: .79rem; }
-  .download { display: inline-block; }
-  .download span { display: block; margin-top: .2rem; }
 }

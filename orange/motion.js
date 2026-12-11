@@ -17,9 +17,16 @@
   }
 
   let active;
+  let art;
+  let svg;
+  let lighting;
+  let rolls = [];
   let effects = [];
-  let outgoingFolds;
   let inkFrame;
+  let lightFrame;
+  let lastPaint = 0;
+  let phase = 0;
+  let restingPhase = 0;
 
   function palette(element) {
     const style = getComputedStyle(element);
@@ -29,7 +36,13 @@
   function finishTransition() {
     for (const effect of effects) effect.cancel();
     effects = [];
-    outgoingFolds?.remove();
+    cancelAnimationFrame(lightFrame);
+    lightFrame = lastPaint = 0;
+    for (const roll of rolls) {
+      if (roll.isConnected) roll.endElement();
+    }
+    rolls = [];
+    unlight();
   }
 
   function switchInk() {
@@ -41,59 +54,112 @@
     });
   }
 
-  function fadePreviousFolds(previous, section, svg) {
-    const old = previous.querySelector('.ribbon-folds');
-    const current = svg.querySelector('.ribbon-folds');
-    if (!old || !current) return;
-    const ns = svg.namespaceURI;
-    const clipId = section.id + '-fold-handoff';
-    if (!svg.querySelector('#' + clipId)) {
-      const clip = document.createElementNS(ns, 'clipPath');
-      clip.id = clipId;
-      const outline = document.createElementNS(ns, 'path');
-      outline.setAttribute('d', current.querySelector('.ribbon-surface').getAttribute('d'));
-      clip.append(outline);
-      svg.querySelector('defs').append(clip);
-    }
-    const folds = old.cloneNode(true);
-    folds.removeAttribute('class');
-    // Use the visible slice of the outgoing chapter and the incoming gradient definitions.
-    folds.setAttribute('transform', 'translate(0 ' + (section.scrollTop - previous.scrollTop) + ')');
-    [...folds.children].forEach((path, i) => path.setAttribute('fill', current.children[i].getAttribute('fill')));
-    const overlay = document.createElementNS(ns, 'g');
-    overlay.setAttribute('clip-path', 'url(#' + clipId + ')');
-    overlay.append(folds);
-    svg.append(overlay);
-    outgoingFolds = overlay;
-    const fade = overlay.animate([{opacity: 1}, {opacity: 0}], {duration: 340, easing: 'ease-out'});
-    fade.onfinish = () => overlay.remove();
-    effects.push(fade);
+  function svgNode(tag, attrs) {
+    const element = document.createElementNS(svg.namespaceURI, tag);
+    for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, value);
+    return element;
   }
 
-  function enter(section, previous, previousColors) {
-    const art = section.querySelector('.art-space');
-    const svg = art.querySelector('svg.ribbon');
+  // The reflection reuses the silhouette that defines both edges of the text wrap.
+  function lightSurface() {
+    const surface = svg.querySelector('.ribbon-surface');
+    const ribs = svg.querySelector('.ribbon-ribs');
+    const period = Number(svg.dataset.period);
+    if (!surface || !ribs || !period) return;
+    const defs = svg.querySelector('defs');
+    const gradientFor = path => defs.querySelector(path.getAttribute('fill').slice(4, -1));
+    surface.id ||= active.id + '-surface';
+    const clip = svgNode('clipPath', {id: active.id + '-light-clip'});
+    clip.append(svgNode('use', {href: '#' + surface.id}));
+    const reflection = svgNode('linearGradient', {
+      id: active.id + '-reflection', gradientUnits: 'userSpaceOnUse', spreadMethod: 'repeat',
+      x1: 0, y1: 0, x2: period * .20, y2: period
+    });
+    for (const [offset, opacity] of [[0, 0], [.35, 0], [.46, .1], [.54, .46], [.60, .17], [.77, 0], [1, 0]]) {
+      reflection.append(svgNode('stop', {offset, 'stop-color': 'var(--ribbon-glint)', 'stop-opacity': opacity}));
+    }
+    defs.append(clip, reflection);
+    const sheen = svgNode('rect', {
+      width: '100%', height: '100%', fill: 'url(#' + reflection.id + ')', 'clip-path': 'url(#' + clip.id + ')'
+    });
+    surface.parentNode.append(sheen);
+    return {period, surface, base: gradientFor(surface), ribs: gradientFor(ribs), reflection, clip, sheen};
+  }
+
+  function unlight() {
+    if (!lighting) return;
+    lighting.base.removeAttribute('gradientTransform');
+    lighting.ribs.removeAttribute('gradientTransform');
+    for (const node of [lighting.clip, lighting.reflection, lighting.sheen]) node.remove();
+    lighting = null;
+  }
+
+  function paintLight() {
+    const travel = phase * lighting.period;
+    const move = (gradient, y) => gradient.setAttribute('gradientTransform', 'translate(0 ' + y.toFixed(2) + ')');
+    move(lighting.base, travel * .52);
+    move(lighting.ribs, travel);
+    move(lighting.reflection, travel * 1.4);
+  }
+
+  function advanceLight(now) {
+    lightFrame = 0;
+    if (!lighting || reducedMotion.matches) return;
+    const destination = restingPhase + .42 * active.scrollTop / lighting.period;
+    const distance = destination - phase;
+    const elapsed = lastPaint ? Math.min(now - lastPaint, 50) : 16;
+    lastPaint = now;
+    if (Math.abs(distance) < .0004) {
+      phase = destination;
+      lastPaint = 0;
+    } else {
+      phase += distance * (1 - Math.exp(-elapsed / 165));
+      lightFrame = requestAnimationFrame(advanceLight);
+    }
+    paintLight();
+  }
+
+  function wakeLight() {
+    if (!lightFrame && lighting && !document.hidden) lightFrame = requestAnimationFrame(advanceLight);
+  }
+
+  // A rebuilt surface has its own SVG timeline and gradient definitions.
+  function animateSurface() {
+    unlight();
+    if (reducedMotion.matches) return;
+    rolls = [...svg.querySelectorAll('animate.roll')];
+    for (const roll of rolls) roll.beginElement();
+    if (document.hidden) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+    lighting = lightSurface();
+    if (lighting) {
+      paintLight();
+      wakeLight();
+    }
+  }
+  const geometry = new MutationObserver(() => {
+    if (!reducedMotion.matches && lighting?.surface !== svg.querySelector('.ribbon-surface')) animateSurface();
+  });
+
+  function enter(section, previousColors) {
     const ease = 'cubic-bezier(.24,.72,.23,1)';
     if (CSS.registerProperty) {
-      effects.push(art.animate([previousColors, palette(section)], { duration: 830, easing: ease }));
-    }
-    fadePreviousFolds(previous, section, svg);
-    effects.push(svg.animate([
-      { translate: 'clamp(5px, calc(7vw - 20px), 80px) 0', opacity: .82 },
-      { translate: '0 0', opacity: 1 }
-    ], { duration: 920, easing: ease }));
-    const textOpacity = section.id === 'resume' ? .99 : .93;
-    for (const [selector, delay] of [['.intro', 50], ['.detail', 120]]) {
-      const block = section.querySelector(selector);
-      if (block) effects.push(block.animate([
-        { translate: '0 4px', opacity: textOpacity },
-        { translate: '0 0', opacity: 1 }
-      ], { duration: 440, delay, fill: 'backwards', easing: ease }));
+      effects.push(art.animate([previousColors, palette(section)], { duration: 920, easing: ease }));
     }
     const viewport = section.getBoundingClientRect();
+    const visible = element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.bottom > viewport.top && bounds.top < viewport.bottom;
+    };
+    const textOpacity = section.id === 'resume' ? .99 : .93;
+    for (const paragraph of section.querySelectorAll('.passage p')) {
+      if (visible(paragraph)) effects.push(paragraph.animate([
+        { translate: '0 3px', opacity: textOpacity },
+        { translate: '0 0', opacity: 1 }
+      ], { duration: 440, delay: 95, fill: 'backwards', easing: ease }));
+    }
     for (const heading of section.querySelectorAll('h1, h2, h3')) {
-      const bounds = heading.getBoundingClientRect();
-      if (bounds.bottom <= viewport.top || bounds.top >= viewport.bottom) continue;
+      if (!visible(heading)) continue;
       const subsection = heading.tagName === 'H3';
       effects.push(heading.animate([
         { clipPath: 'inset(98% -.15em -.15em -.15em)', opacity: subsection ? 1 : .82 },
@@ -106,19 +172,26 @@
     const section = sections.get(location.hash.slice(1)) || sections.get('me');
     if (section === active) return;
     // Capture the visible shade before cancelling a transition interrupted by a second click.
-    const previousColors = active && !reducedMotion.matches && palette(active.querySelector('.art-space'));
+    const previousColors = active && !reducedMotion.matches && palette(art);
+    geometry.disconnect();
     finishTransition();
     const previous = active;
     active = section;
+    art = section.querySelector('.art-space');
+    svg = art.querySelector('svg.ribbon');
     for (const link of links) {
       if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
     skip.hash = section.id;
-    if (previousColors) {
-      if (previous.id === 'resume' || section.id === 'resume') switchInk();
-      enter(section, previous, previousColors);
+    if (!reducedMotion.matches) {
+      if (previous && (previous.id === 'resume' || section.id === 'resume')) switchInk();
+      // An interrupted sweep carries its current phase into the next chapter.
+      restingPhase = phase + .54 - .42 * section.scrollTop / (Number(svg.dataset.period) || 1);
+      animateSurface();
+      if (previous) enter(section, previousColors);
     }
+    geometry.observe(svg, {childList: true});
     if (previous || location.hash) section.focus({ preventScroll: true });
   }
 
@@ -126,11 +199,30 @@
     event.preventDefault();
     active.focus({ preventScroll: true });
   });
+  for (const section of sections.values()) {
+    section.addEventListener('scroll', () => {
+      if (section === active) wakeLight();
+    }, {passive: true});
+  }
   window.addEventListener('popstate', selectSection);
   window.addEventListener('hashchange', selectSection);
   window.addEventListener('pageshow', selectSection);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      svg.pauseAnimations();
+      cancelAnimationFrame(lightFrame);
+      lightFrame = lastPaint = 0;
+    } else if (!reducedMotion.matches) {
+      svg.unpauseAnimations();
+      wakeLight();
+    }
+  });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) finishTransition();
+    finishTransition();
+    if (!reducedMotion.matches) {
+      restingPhase = phase - .42 * active.scrollTop / (Number(svg.dataset.period) || 1);
+      animateSurface();
+    }
   });
   selectSection();
 })();
