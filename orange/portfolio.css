@@ -16,17 +16,13 @@
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
-  scroll-padding-top: var(--mast-height);
-  scroll-padding-bottom: var(--nav-height);
 }
 @supports (height: 100dvh) {
   :root { --screen: calc(100dvh - var(--mast-height) - var(--nav-height)); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  :root { scroll-behavior: smooth; }
-}
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body { --tone: var(--paper); --type: var(--ink); }
 a { color: inherit; text-underline-offset: .22em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -93,23 +89,38 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   transform: scaleX(0);
   transform-origin: left;
 }
-.chapters-nav a[aria-current="location"]::after,
-.chapters-nav a:hover::after, .chapters-nav a:focus-visible::after { transform: scaleX(1); }
+.chapters-nav a[aria-current="location"]::after { transform: scaleX(1); }
+.chapters-nav a:hover, .chapters-nav a:focus-visible { color: #96310f; }
 
-main { padding-block: var(--mast-height) var(--nav-height); }
-.chapter {
-  --tone: var(--paper);
-  --type: var(--ink);
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  min-height: var(--screen);
+main {
+  position: fixed;
+  inset: var(--mast-height) 0 var(--nav-height);
+  isolation: isolate;
+  overflow: clip;
   background: var(--tone);
   color: var(--type);
 }
-#ai, body[data-chapter="ai"] { --tone: #f16426; --type: #26160e; }
-#websites, body[data-chapter="websites"] { --tone: #fff9ef; }
-#teaching, body[data-chapter="teaching"] { --tone: #fae6ca; }
-#resume, body[data-chapter="resume"] { --tone: #c74312; --type: #fff9eb; }
+.chapter {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+}
+.chapter:target, main:not(:has(> .chapter:target)) > #me {
+  visibility: visible;
+  z-index: 1;
+}
+.chapter:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  min-height: 100%;
+}
+body:has(#ai:target) { --tone: #f16426; --type: #26160e; }
+body:has(#websites:target) { --tone: #fff9ef; }
+body:has(#teaching:target) { --tone: #fae6ca; }
+body:has(#resume:target) { --tone: #c74312; --type: #fff9eb; }
 .words {
   align-self: center;
   padding: clamp(3.4rem, 5.5vw, 7rem) clamp(1.6rem, 3.4vw, 4rem) clamp(3.4rem, 5.5vw, 7rem) var(--edge);
@@ -156,7 +167,7 @@ h1 span, h2 span { display: block; }
 .art-space { min-width: 0; }
 .ribbon {
   position: sticky;
-  top: var(--mast-height);
+  top: 0;
   display: block;
   width: 100%;
   height: var(--screen);
@@ -182,12 +193,12 @@ h1 span, h2 span { display: block; }
 .email { margin-top: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mast { transition: background-color .32s, color .32s; }
+  .mast, main { transition: background-color .45s, color .35s; }
   .chapters-nav a::after { transition: transform .26s ease-out; }
 }
 @media (max-width: 46rem) {
   :root { --mast-height: calc(2.75rem + env(safe-area-inset-top, 0px)); --nav-height: calc(3.25rem + env(safe-area-inset-bottom, 0px)); }
-  .chapter {
+  .page-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "art" "detail";
     grid-template-rows: auto minmax(clamp(7rem, 18svh, 12rem), 1fr) auto;

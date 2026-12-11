@@ -6,22 +6,15 @@
     teaching: { sweep:  .26, bow:  .28, fan:  .42, top:  .32, cream: .37 },
     resume:   { sweep: -.34, bow: -.46, fan: 1.20, top:  .45, cream: .98 }
   };
-  const mast = document.querySelector('.mast');
   const navigation = document.querySelector('.chapters-nav');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const chapters = [...document.querySelectorAll('.chapter')].map(section => {
-    const canvas = section.querySelector('.ribbon');
-    return {
-      section,
-      link: navigation.querySelector(`a[href="#${section.id}"]`),
-      canvas,
-      context: canvas.getContext('2d'),
-      pose: poses[section.id],
-      lastProgress: null
-    };
-  });
-  let selected;
-  let frame = 0;
+  const skip = document.querySelector('.skip');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = new Map([...document.querySelectorAll('.chapter')].map(section => [section.id, section]));
+  let activeSection;
+  let canvas;
+  let context;
+  let currentPose;
+  let animationFrame = 0;
 
   const blend = (from, to, amount) => from + (to - from) * amount;
   const mix = (from, to, amount) => from.map((value, i) => blend(value, to[i], amount));
@@ -91,67 +84,67 @@
     }
   }
 
-  function showRibbon(chapter, previousPose, bounds, progress) {
-    const { context, canvas } = chapter;
-    if (!context || !bounds.width || !bounds.height) return;
+  function draw() {
+    if (!context) return;
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
     const density = Math.min(2, devicePixelRatio || 1);
-    const width = Math.round(bounds.width * density);
-    const height = Math.round(bounds.height * density);
-    if (canvas.width === width && canvas.height === height && progress === chapter.lastProgress) return;
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    context.setTransform(width / bounds.width, 0, 0, height / bounds.height, 0, 0);
-    const pose = { ...chapter.pose };
-    for (const key of Object.keys(pose)) {
-      pose[key] = blend(previousPose[key], pose[key], progress);
-    }
-    paintRibbon(context, bounds.width, bounds.height, pose);
-    chapter.lastProgress = progress;
+    const pixelsWide = Math.round(width * density);
+    const pixelsHigh = Math.round(height * density);
+    if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+    if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
+    context.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
+    paintRibbon(context, width, height, currentPose);
   }
 
-  function update() {
-    frame = 0;
-    const top = mast.getBoundingClientRect().bottom;
-    const bottom = navigation.getBoundingClientRect().top;
-    const readingHeight = Math.max(1, bottom - top);
-    const readingLine = top + readingHeight * .32;
-    let active = chapters[0];
-    for (let i = 0; i < chapters.length; i++) {
-      const chapter = chapters[i];
-      const sectionTop = chapter.section.getBoundingClientRect().top;
-      if (sectionTop <= readingLine) active = chapter;
-      const ribbon = chapter.canvas.getBoundingClientRect();
-      if (ribbon.bottom < top || ribbon.top > bottom) continue;
-      // The entering fold follows native scrolling, including a mid-transition reversal.
-      const t = reducedMotion.matches || i === 0 ? 1 :
-        Math.min(1, Math.max(0, (bottom - sectionTop) / (readingHeight * .68)));
-      showRibbon(chapter, chapters[Math.max(0, i - 1)].pose, ribbon, t * t * (3 - 2 * t));
+  function transitionTo(target) {
+    cancelAnimationFrame(animationFrame);
+    if (!currentPose || motion.matches || !context) {
+      currentPose = target;
+      draw();
+      return;
     }
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
-      active = chapters[chapters.length - 1];
+    const start = currentPose;
+    const startedAt = performance.now();
+    function step(now) {
+      const time = Math.max(0, Math.min(1, (now - startedAt) / 960));
+      const amount = time * time * (3 - 2 * time);
+      currentPose = {};
+      for (const key of Object.keys(target)) {
+        currentPose[key] = blend(start[key], target[key], amount);
+      }
+      draw();
+      if (time < 1) animationFrame = requestAnimationFrame(step);
     }
-    if (active !== selected) {
-      for (const chapter of chapters) chapter.link.removeAttribute('aria-current');
-      active.link.setAttribute('aria-current', 'location');
-      document.body.dataset.chapter = active.section.id;
-      selected = active;
-    }
+    step(startedAt);
   }
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
+  const resize = new ResizeObserver(draw);
+  function selectView() {
+    const next = sections.get(location.hash.slice(1)) || sections.get('me');
+    if (next === activeSection) return;
+    activeSection = next;
+    for (const link of navigation.querySelectorAll('a')) {
+      if (link.hash === '#' + next.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    skip.hash = next.id;
+    resize.disconnect();
+    canvas = next.querySelector('canvas');
+    context = canvas.getContext('2d');
+    resize.observe(canvas);
+    transitionTo(poses[next.id]);
+    next.focus({preventScroll: true});
   }
 
-  const layout = new ResizeObserver(schedule);
-  for (const chapter of chapters) {
-    layout.observe(chapter.section);
-    layout.observe(chapter.canvas);
-  }
-  layout.observe(mast);
-  layout.observe(navigation);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('pageshow', schedule);
-  reducedMotion.addEventListener('change', schedule);
-  update();
+  window.addEventListener('hashchange', selectView);
+  window.addEventListener('pageshow', selectView);
+  skip.addEventListener('click', event => {
+    event.preventDefault();
+    activeSection.focus({preventScroll: true});
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) transitionTo(poses[activeSection.id]);
+  });
+  selectView();
 })();
