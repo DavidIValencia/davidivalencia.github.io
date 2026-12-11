@@ -8,6 +8,7 @@
 :root {
   --paper: #fff7e9;
   --ink: #2b1c17;
+  --ai-copper: #8f4225;
   --mast-height: calc(3.25rem + env(safe-area-inset-top, 0px));
   --nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
   --edge: clamp(1.3rem, 5vw, 6.5rem);
@@ -222,4 +223,26 @@ h3 {
 @media (max-width: 24rem) {
   .chapters-nav { padding-inline: .7rem; gap: .2rem; }
   .chapters-nav a { font-size: .79rem; }
+}
+
+@media (max-width: 46rem), (pointer: coarse) {
+  :root:has(#ai:target), body:has(#ai:target), body:has(#ai:target) .mast {
+    background-color: var(--ai-copper);
+  }
+  body:has(#ai:target) .mast {
+    border-bottom-color: var(--tone);
+  }
+  /* Give mobile browsers a solid top-edge tint, then blend into the reading surface. */
+  body:has(#ai:target) .mast::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: env(safe-area-inset-top, 0px) 0 0;
+    background: linear-gradient(to bottom, transparent, var(--tone) 1.05rem);
+    pointer-events: none;
+  }
+  #ai:focus-visible {
+    outline-color: transparent;
+    box-shadow: inset 3px 0 #743116;
+  }
 }

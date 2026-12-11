@@ -3,6 +3,8 @@
   const links = document.querySelectorAll('.chapters-nav a');
   const skip = document.querySelector('.skip');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const mobileHeader = matchMedia('(max-width: 46rem), (pointer: coarse)');
   const colors = {
     '--ribbon-deep': '#862208',
     '--ribbon-mid': '#f65717',
@@ -168,6 +170,11 @@
     }
   }
 
+  function syncBrowserTint() {
+    const color = mobileHeader.matches && active.id === 'ai' ? '--ai-copper' : '--paper';
+    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue(color).trim();
+  }
+
   function selectSection() {
     const section = sections.get(location.hash.slice(1)) || sections.get('me');
     if (section === active) return;
@@ -177,6 +184,7 @@
     finishTransition();
     const previous = active;
     active = section;
+    syncBrowserTint();
     art = section.querySelector('.art-space');
     svg = art.querySelector('svg.ribbon');
     for (const link of links) {
@@ -207,6 +215,7 @@
   window.addEventListener('popstate', selectSection);
   window.addEventListener('hashchange', selectSection);
   window.addEventListener('pageshow', selectSection);
+  mobileHeader.addEventListener('change', syncBrowserTint);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       svg.pauseAnimations();
