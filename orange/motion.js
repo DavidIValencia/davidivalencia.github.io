@@ -4,6 +4,7 @@
   const skip = document.querySelector('.skip');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const paperTint = themeColor.content;
   const mobileHeader = matchMedia('(max-width: 46rem), (pointer: coarse)');
   const colors = {
     '--ribbon-deep': '#862208',
@@ -171,8 +172,7 @@
   }
 
   function syncBrowserTint() {
-    const color = mobileHeader.matches && active.id === 'ai' ? '--ai-copper' : '--paper';
-    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue(color).trim();
+    themeColor.content = mobileHeader.matches && active.id === 'ai' ? themeColor.dataset.aiMobile : paperTint;
   }
 
   function selectSection() {
