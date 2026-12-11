@@ -10,15 +10,11 @@
   --ink: #2b1c17;
   --mast-height: calc(3.25rem + env(safe-area-inset-top, 0px));
   --nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
-  --screen: calc(100vh - var(--mast-height) - var(--nav-height));
   --edge: clamp(1.3rem, 5vw, 6.5rem);
   --display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
-}
-@supports (height: 100dvh) {
-  :root { --screen: calc(100dvh - var(--mast-height) - var(--nav-height)); }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
@@ -113,19 +109,29 @@ main {
 }
 .chapter:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .page-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   min-height: 100%;
 }
 body:has(#ai:target) { --tone: #f16426; --type: #26160e; }
 body:has(#websites:target) { --tone: #fff9ef; }
 body:has(#teaching:target) { --tone: #fae6ca; }
 body:has(#resume:target) { --tone: #c74312; --type: #fff9eb; }
+.chapter { --ribbon-deep: #8d2f13; --ribbon-mid: #f26a26; --ribbon-light: #ffac66; --ribbon-glint: #ffdeb3; }
+#ai { --ribbon-deep: #ae6036; --ribbon-mid: #ebae71; --ribbon-light: #ffdfaf; --ribbon-glint: #fff5db; }
+#websites { --ribbon-deep: #983316; --ribbon-mid: #eb6a30; --ribbon-light: #ffa25c; --ribbon-glint: #ffcd98; }
+#teaching { --ribbon-deep: #a84820; --ribbon-mid: #ed8645; --ribbon-light: #ffc280; --ribbon-glint: #ffe3b7; }
+#resume { --ribbon-deep: #aa603a; --ribbon-mid: #e6a575; --ribbon-light: #ffdaac; --ribbon-glint: #fff3d5; }
 .words {
-  align-self: center;
-  padding: clamp(3.4rem, 5.5vw, 7rem) clamp(1.6rem, 3.4vw, 4rem) clamp(3.4rem, 5.5vw, 7rem) var(--edge);
+  position: relative;
+  margin-left: var(--edge);
+  padding-bottom: clamp(3.4rem, 6vw, 7rem);
 }
-.intro, .detail { max-width: 43rem; }
+.intro { padding-top: clamp(3rem, 7.5vh, 6rem); }
+:is(#me, #resume) .intro { padding-top: clamp(3rem, 12vh, 11rem); }
+.wrap { float: right; width: 100%; pointer-events: none; }
+.page-layout:not(.shaped) .words { margin-right: var(--edge); max-width: 43rem; }
 h1, h2, h3 { font-family: var(--display); }
 h1, h2 {
   font-size: clamp(4.8rem, 7.7vw, 8.75rem);
@@ -138,7 +144,6 @@ h1 { font-size: clamp(5.5rem, 9vw, 10.5rem); }
 h1 span, h2 span { display: block; }
 .role { margin-top: 1.25rem; font-size: clamp(1.07rem, 1.55vw, 1.45rem); font-weight: 650; }
 .lead {
-  max-width: 41ch;
   margin-top: clamp(1.3rem, 2vw, 2.2rem);
   font-size: clamp(1.16rem, 1.5vw, 1.45rem);
   font-weight: 530;
@@ -149,7 +154,6 @@ h1 span, h2 span { display: block; }
 .detail p {
   font-size: clamp(1.03rem, 1.16vw, 1.17rem);
   line-height: 1.58;
-  max-width: 58ch;
 }
 .prose p + p { margin-top: .9rem; }
 .detail h3 {
@@ -159,19 +163,22 @@ h1 span, h2 span { display: block; }
   letter-spacing: -.032em;
 }
 .prose h3, .sites article, .credentials {
-  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  padding-top: 1.15rem;
   margin-top: 1.8rem;
 }
+.prose h3::before, .sites article::before, .credentials::before {
+  content: "";
+  display: block;
+  width: var(--rule-width, 4rem);
+  height: 1px;
+  background: color-mix(in srgb, currentColor 35%, transparent);
+  margin-bottom: 1.15rem;
+}
 .prose h3 + p, .sites h3 + p { margin-top: .6rem; }
-.art-space { min-width: 0; }
+.art-space { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .ribbon {
-  position: sticky;
-  top: 0;
   display: block;
   width: 100%;
-  height: var(--screen);
-  pointer-events: none;
+  height: 100%;
 }
 .domain, .email { display: inline-block; padding-block: .45rem; font-weight: 650; }
 .domain { margin-top: .2rem; }
@@ -194,30 +201,23 @@ h1 span, h2 span { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mast, main { transition: background-color .45s, color .35s; }
+  body.ink-cut main, body.ink-cut .mast { transition: none; }
   .chapters-nav a::after { transition: transform .26s ease-out; }
 }
 @media (max-width: 46rem) {
   :root { --mast-height: calc(2.75rem + env(safe-area-inset-top, 0px)); --nav-height: calc(3.25rem + env(safe-area-inset-bottom, 0px)); }
-  .page-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "art" "detail";
-    grid-template-rows: auto minmax(clamp(7rem, 18svh, 12rem), 1fr) auto;
-  }
-  .words { display: contents; }
-  .intro, .detail { max-width: none; padding-inline: var(--edge); }
-  .intro { grid-area: intro; padding-top: clamp(2rem, 6vw, 3.5rem); padding-bottom: 1.4rem; }
-  .detail { grid-area: detail; margin-top: 0; padding-block: 1.45rem 2.6rem; }
-  .art-space { grid-area: art; position: relative; overflow: hidden; }
-  .ribbon { position: absolute; inset: 0 0 0 auto; width: 91%; height: 100%; }
+  .intro, :is(#me, #resume) .intro { padding-top: clamp(2rem, 7vw, 3.5rem); }
+  .words { padding-bottom: 2.8rem; }
   h1, h2 { font-size: clamp(3.45rem, 11.4vw, 5.5rem); line-height: .98; }
   h1 span, h2 span { display: inline; }
   .role { margin-top: .9rem; }
   .lead { margin-top: 1rem; }
-  .prose > h3:first-child, .sites article:first-child { margin-top: 0; }
   .chapters-nav { gap: .4rem; justify-content: space-between; }
   .mast { font-size: .78rem; }
 }
 @media (max-width: 24rem) {
   .chapters-nav { padding-inline: .7rem; gap: .2rem; }
   .chapters-nav a { font-size: .79rem; }
+  .download { display: inline-block; }
+  .download span { display: block; margin-top: .2rem; }
 }

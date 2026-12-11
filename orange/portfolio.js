@@ -1,150 +1,157 @@
 (() => {
-  const poses = {
-    me:       { sweep:  .02, bow:  .06, fan:  .90, top:  .06, cream: 0 },
-    ai:       { sweep: -.28, bow:  .32, fan: 1.14, top:  .28, cream: 1 },
-    websites: { sweep:  .20, bow: -.29, fan:  .71, top: -.13, cream: .04 },
-    teaching: { sweep:  .26, bow:  .28, fan:  .42, top:  .32, cream: .37 },
-    resume:   { sweep: -.34, bow: -.46, fan: 1.20, top:  .45, cream: .98 }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const profiles = {
+    me:       { phase: .10, period: 1.04, spread: 1.05 },
+    ai:       { phase: .17, period: .98, spread: 1.14 },
+    websites: { phase: -.06, period: 1.12, spread: .92 },
+    teaching: { phase: .23, period: 1.09, spread: .87 },
+    resume:   { phase: .04, period: .92, spread: 1.10 }
   };
-  const navigation = document.querySelector('.chapters-nav');
-  const skip = document.querySelector('.skip');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const sections = new Map([...document.querySelectorAll('.chapter')].map(section => [section.id, section]));
-  let activeSection;
-  let canvas;
-  let context;
-  let currentPose;
-  let animationFrame = 0;
+  const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
+  const round = value => Number(value.toFixed(2));
 
-  const blend = (from, to, amount) => from + (to - from) * amount;
-  const mix = (from, to, amount) => from.map((value, i) => blend(value, to[i], amount));
-  const rgb = channels => 'rgb(' + channels.map(Math.round).join(',') + ')';
-
-  function paintRibbon(context, width, height, pose) {
-    context.clearRect(0, 0, width, height);
-    const deep = mix([134, 34, 8], [158, 87, 46], pose.cream);
-    const mid = mix([246, 87, 23], [255, 222, 170], pose.cream);
-    const lit = mix([255, 164, 89], [255, 248, 227], pose.cream);
-
-    function edge(t) {
-      const turn = Math.sin(t * Math.PI) * .09 * pose.fan;
-      return [
-        [.02 + .65 * t + pose.sweep, 1.28],
-        [.38 + 1.06 * t + pose.sweep, 1.05 - .16 * t],
-        [.56 + .53 * t + pose.bow, .78 - .18 * t - turn],
-        [.32 + .53 * t + pose.bow * .6, .56 - .17 * t - turn],
-        [.08 + .55 * t + pose.bow * .3, .34 - .17 * t - turn],
-        [.29 + .42 * t + pose.top, .12 - .09 * t],
-        [.85 + .41 * t + pose.top, -.20]
-      ].map(([x, y]) => [x * width, y * height]);
-    }
-
-    function band(a, b) {
-      context.beginPath();
-      context.moveTo(...a[0]);
-      context.bezierCurveTo(...a[1], ...a[2], ...a[3]);
-      context.bezierCurveTo(...a[4], ...a[5], ...a[6]);
-      context.lineTo(...b[6]);
-      context.bezierCurveTo(...b[5], ...b[4], ...b[3]);
-      context.bezierCurveTo(...b[2], ...b[1], ...b[0]);
-      context.closePath();
-    }
-
-    const folds = 31;
-    let ridge = edge(0);
-    for (let i = 0; i < folds; i++) {
-      const t = i / folds;
-      const valley = edge((i + .30) / folds);
-      const next = edge((i + 1) / folds);
-      const bias = .5 + .5 * Math.cos(t * 2.6 + .3);
-      const shade = context.createLinearGradient(0, height, width * .35, 0);
-      shade.addColorStop(0, rgb(mix(deep, mid, .78)));
-      shade.addColorStop(.26, rgb(mix(deep, mid, .17 + .20 * bias)));
-      shade.addColorStop(.48, rgb(mix(mid, lit, .48)));
-      shade.addColorStop(.70, rgb(mix(deep, mid, .14)));
-      shade.addColorStop(1, rgb(mix(deep, mid, .83)));
-      band(ridge, next);
-      context.fillStyle = shade;
-      context.fill();
-      context.lineWidth = .8;
-      context.strokeStyle = shade;
-      context.stroke();
-
-      const face = context.createLinearGradient(width * .1, height, width * .56, 0);
-      face.addColorStop(0, rgb(mix(mid, lit, .20 + .20 * bias)));
-      face.addColorStop(.24, rgb(mix(deep, mid, .72)));
-      face.addColorStop(.47, rgb(mix(mid, lit, .38 + .36 * bias)));
-      face.addColorStop(.69, rgb(mix(deep, mid, .54 + .14 * bias)));
-      face.addColorStop(.94, rgb(mix(mid, lit, .63)));
-      face.addColorStop(1, rgb(mid));
-      band(valley, next);
-      context.fillStyle = face;
-      context.fill();
-      ridge = next;
-    }
+  function svgNode(tag, attributes) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    return node;
   }
 
-  function draw() {
-    if (!context) return;
-    const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const density = Math.min(2, devicePixelRatio || 1);
-    const pixelsWide = Math.round(width * density);
-    const pixelsHigh = Math.round(height * density);
-    if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
-    if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
-    context.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
-    paintRibbon(context, width, height, currentPose);
+  // Scroll-content coordinates keep existing bends in place as a chapter grows.
+  function contour(width, inset, profile) {
+    const wide = clamp(0, (width - 430) / 720, 1);
+    const near = Math.min(width * (.76 - .28 * wide), inset + 775);
+    const far = Math.min(width * (.96 - .19 * wide), inset + 920);
+    const period = clamp(410, width * .78, 1040) * profile.period;
+    const gutter = clamp(14, width * .035, 50);
+
+    function point(y, fold = 0) {
+      const angle = 2 * Math.PI * (y / period + profile.phase);
+      const bend = .5 + .39 * Math.cos(angle) + .11 * Math.cos(angle * .56 + .55);
+      const left = near + (far - near) * bend;
+      const band = (width - near) * (.66 + .20 * Math.cos(angle - 1.05)) * profile.spread;
+      const fan = fold + .60 * Math.sin(angle + .4) * fold * (1 - fold);
+      return left + band * fan;
+    }
+    return { width, inset, period, gutter, point };
   }
 
-  function transitionTo(target) {
-    cancelAnimationFrame(animationFrame);
-    if (!currentPose || motion.matches || !context) {
-      currentPose = target;
-      draw();
-      return;
+  function wrapText(float, curve, height) {
+    const points = ['100% 0', '100% 100%'];
+    const steps = Math.ceil(height / 10);
+    for (let i = steps; i >= 0; i--) {
+      const y = height * i / steps;
+      points.push(round(curve.point(y) - curve.inset - curve.gutter) + 'px ' + round(y) + 'px');
     }
-    const start = currentPose;
-    const startedAt = performance.now();
-    function step(now) {
-      const time = Math.max(0, Math.min(1, (now - startedAt) / 960));
-      const amount = time * time * (3 - 2 * time);
-      currentPose = {};
-      for (const key of Object.keys(target)) {
-        currentPose[key] = blend(start[key], target[key], amount);
+    float.style.height = height + 'px';
+    float.style.shapeOutside = 'polygon(' + points.join(',') + ')';
+  }
+
+  function makeGradient(id, period, stops) {
+    const gradient = svgNode('linearGradient', {
+      id, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: 0, y2: round(period),
+      spreadMethod: 'repeat'
+    });
+    for (const [offset, tone] of stops) {
+      gradient.append(svgNode('stop', {offset, 'stop-color': 'var(--ribbon-' + tone + ')'}));
+    }
+    return gradient;
+  }
+
+  function drawRibbon(svg, curve, height, id) {
+    const {width, period, point} = curve;
+    const defs = svgNode('defs', {});
+    const shadow = 'shadow-' + id;
+    const light = 'light-' + id;
+    defs.append(
+      makeGradient(shadow, period, [[0, 'mid'], [.22, 'deep'], [.48, 'mid'], [.66, 'light'], [.86, 'deep'], [1, 'mid']]),
+      makeGradient(light, period, [[0, 'light'], [.22, 'mid'], [.48, 'light'], [.66, 'glint'], [.86, 'mid'], [1, 'light']])
+    );
+
+    // Each cubic segment shares a tangent with its neighbor, even at the tightest fold.
+    const count = Math.ceil(height / (period / 16));
+    function edge(fold, reverse) {
+      const step = (reverse ? -height : height) / count;
+      let y = reverse ? height : 0;
+      let path = (reverse ? 'L' : 'M') + round(point(y, fold)) + ' ' + round(y);
+      const slope = t => point(t + .5, fold) - point(t - .5, fold);
+      for (let i = 0; i < count; i++) {
+        const end = y + step;
+        path += 'C' + [point(y, fold) + slope(y) * step / 3, y + step / 3,
+          point(end, fold) - slope(end) * step / 3, end - step / 3, point(end, fold), end].map(round).join(' ');
+        y = end;
       }
-      draw();
-      if (time < 1) animationFrame = requestAnimationFrame(step);
+      return path;
     }
-    step(startedAt);
+
+    const folds = svgNode('g', {class: 'ribbon-folds'});
+    folds.append(svgNode('path', {class: 'ribbon-surface', d: edge(0, false) + edge(1, true) + 'Z', fill: 'url(#' + shadow + ')'}));
+    const ribs = Math.round(clamp(12, width / 39, 32));
+    let faces = '';
+    for (let i = 0; i < ribs; i++) {
+      faces += edge((i + .30) / ribs, false) + edge((i + 1) / ribs, true) + 'Z';
+    }
+    folds.append(svgNode('path', {d: faces, fill: 'url(#' + light + ')'}));
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.replaceChildren(defs, folds);
   }
 
-  const resize = new ResizeObserver(draw);
-  function selectView() {
-    const next = sections.get(location.hash.slice(1)) || sections.get('me');
-    if (next === activeSection) return;
-    activeSection = next;
-    for (const link of navigation.querySelectorAll('a')) {
-      if (link.hash === '#' + next.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  function fit(section) {
+    const layout = section.querySelector('.page-layout');
+    const words = section.querySelector('.words');
+    const float = section.querySelector('.wrap');
+    const width = layout.clientWidth;
+    const inset = parseFloat(getComputedStyle(words).marginLeft);
+    const curve = contour(width, inset, profiles[section.id]);
+    layout.classList.add('shaped');
+
+    // Reserve enough curve to lay out the prose, then trim the float to the
+    // measured page. WebKit includes an oversized float in the panel's scroll range.
+    let covered = Math.ceil(layout.offsetHeight / curve.period + 1) * curve.period;
+    wrapText(float, curve, covered);
+    if (layout.offsetHeight > covered) {
+      covered = layout.offsetHeight + curve.period;
+      wrapText(float, curve, covered);
     }
-    skip.hash = next.id;
-    resize.disconnect();
-    canvas = next.querySelector('canvas');
-    context = canvas.getContext('2d');
-    resize.observe(canvas);
-    transitionTo(poses[next.id]);
-    next.focus({preventScroll: true});
+    wrapText(float, curve, layout.offsetHeight);
+    const top = words.getBoundingClientRect().top;
+    for (const rule of words.querySelectorAll('.prose h3, .sites article, .credentials')) {
+      const y = rule.getBoundingClientRect().top - top;
+      rule.style.setProperty('--rule-width', round(curve.point(y) - inset - curve.gutter) + 'px');
+    }
+    drawRibbon(layout.querySelector('svg'), curve, layout.offsetHeight, section.id);
   }
 
-  window.addEventListener('hashchange', selectView);
-  window.addEventListener('pageshow', selectView);
-  skip.addEventListener('click', event => {
-    event.preventDefault();
-    activeSection.focus({preventScroll: true});
+  const sections = [...document.querySelectorAll('.chapter')];
+  const dimensions = section => {
+    const layout = section.querySelector('.page-layout');
+    return [layout.clientWidth, layout.offsetHeight, section.clientHeight, section.querySelector('.words').offsetHeight].join('/');
+  };
+  const sizes = new WeakMap();
+  function refit(section, force = false) {
+    if (!force && sizes.get(section) === dimensions(section)) return;
+    const initialWidth = section.clientWidth;
+    fit(section);
+    if (section.clientWidth !== initialWidth) fit(section);
+    sizes.set(section, dimensions(section));
+  }
+  const pending = new Set();
+  let frame;
+  const observer = new ResizeObserver(entries => {
+    for (const entry of entries) pending.add(entry.target.closest('.chapter'));
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      for (const section of pending) refit(section);
+      pending.clear();
+      frame = 0;
+    });
   });
-  motion.addEventListener('change', () => {
-    if (motion.matches) transitionTo(poses[activeSection.id]);
-  });
-  selectView();
+  for (const section of sections) {
+    refit(section);
+    observer.observe(section);
+    observer.observe(section.querySelector('.words'));
+  }
+  // Update the text exclusion and the SVG together before the first resized paint.
+  window.addEventListener('resize', () => sections.forEach(section => refit(section)));
+  document.fonts.ready.then(() => sections.forEach(section => refit(section, true)));
 })();
