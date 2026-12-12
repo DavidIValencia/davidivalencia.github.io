@@ -10,7 +10,6 @@
   --ink: #2b1c17;
   --tone: var(--paper);
   --type: var(--ink);
-  --chapter-focus: #a34d28;
   --bar-height: 3.25rem;
   --mast-height: calc(var(--bar-height) + env(safe-area-inset-top, 0px));
   --nav-height: calc(var(--bar-height) + env(safe-area-inset-bottom, 0px));
@@ -120,12 +119,11 @@ main {
   height: var(--nav-height);
 }
 #me { --tone: var(--paper); }
-:root:has(#ai:target), #ai { --tone: #f16426; --type: #26160e; --chapter-focus: #743116; }
+:root:has(#ai:target), #ai { --tone: #f16426; --type: #26160e; }
 :root:has(#websites:target), #websites { --tone: #fff9ef; }
 :root:has(#teaching:target), #teaching { --tone: #fae6ca; }
 :root:has(#resume:target), #resume {
   --tone: #c74312; --type: #fff9eb;
-  --chapter-focus: #ffcf9c;
 }
 .chapter { --ribbon-deep: #8d2f13; --ribbon-mid: #f26a26; --ribbon-light: #ffac66; --ribbon-glint: #ffdeb3; }
 #ai { --ribbon-deep: #ae6036; --ribbon-mid: #ebae71; --ribbon-light: #ffdfaf; --ribbon-glint: #fff5db; }
@@ -232,11 +230,11 @@ h3 {
 }
 
 @media (forced-colors: none) {
-  .chapter:focus-visible {
-    outline-color: transparent;
-    box-shadow: inset 3px 0 var(--chapter-focus);
+  .chapter:focus-visible { outline: none; }
+  main:has(.chapter:focus-visible) + .chapters-nav a[aria-current="location"] {
+    text-decoration-thickness: 2px;
   }
-  body:not(:has(:is(#ai, #resume):target)) a:focus-visible { outline-color: var(--chapter-focus); }
+  body:not(:has(:is(#ai, #resume):target)) a:focus-visible { outline-color: #a34d28; }
 }
 @media (forced-colors: active) {
   .art-space { visibility: hidden; }
