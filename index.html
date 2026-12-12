@@ -2,145 +2,171 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Valencia — Senior Software Engineer</title>
-  <meta name="description" content="David Valencia is a senior software engineer in Redondo Beach. He built 8Bit Academy after six years teaching at Juni and develops production AI systems and the Prospect Sports storefront.">
-  <meta name="theme-color" content="#f8f5ed">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="David Valencia — Senior Software Engineer">
-  <meta property="og:description" content="I built the coding classroom where I teach at 8Bit Academy. Today I run two production websites and build AI systems for creative work and software development.">
-  <meta property="og:url" content="https://davidivalencia.github.io/">
-  <meta property="og:image" content="https://davidivalencia.github.io/assets/redondo-coast.webp">
-  <meta property="og:image:alt" content="The pier and surf at Redondo Beach in 1902.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e9">
+  <title>David Valencia — Software Engineering, AI &amp; Frontend Design</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=12">
+  <meta name="description" content="David Valencia is a senior software engineer and frontend designer in Redondo Beach. Explore his AI work, production websites, teaching, and résumé.">
   <link rel="canonical" href="https://davidivalencia.github.io/">
-  <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="assets/david-valencia-resume.pdf?v=4">
-  <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/resume.css?v=11">
+  <link rel="alternate" type="application/pdf" title="David Valencia’s résumé" href="/assets/david-valencia-resume.pdf?v=4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="David Valencia — Software Engineering, AI &amp; Frontend Design">
+  <meta property="og:description" content="David Valencia is a senior software engineer and frontend designer in Redondo Beach. Explore his AI work, production websites, teaching, and résumé.">
+  <meta property="og:url" content="https://davidivalencia.github.io/">
+  <meta property="og:image" content="https://davidivalencia.github.io/assets/portfolio-preview.png">
+  <meta property="og:image:alt" content="David Valencia’s portfolio with an orange ribbon winding through the introduction.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,620;12..96,760&amp;display=swap">
+  <link rel="stylesheet" href="/orange/portfolio.css?v=9">
+  <script src="/orange/portfolio.js?v=6" defer></script>
+  <script src="/orange/motion.js?v=8" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <p class="location">Based in Redondo Beach, California</p>
-      <nav aria-label="Main navigation">
-        <a href="#ai">AI work</a>
-        <a href="#websites">Websites</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#resume">Résumé</a>
-      </nav>
-    </div>
+  <a class="skip" href="#me">Skip to content</a>
+  <header class="mast">
+    <a href="#me">David Valencia</a>
+    <span>Redondo Beach, California</span>
   </header>
-  <main id="main">
-    <section class="profile" aria-labelledby="name">
-      <div class="wrap">
-        <div class="cover">
-          <div class="cover-copy">
-            <p class="role">Senior software engineer</p>
-            <h1 id="name">David <em>Valencia</em></h1>
-            <p class="dek">I’m the engineer behind two production websites, 8Bit Academy and Prospect Sports. Today I teach in a coding classroom I built myself and develop the AI systems that help turn original art into trading cards.</p>
-            <a class="cover-link" href="#story">Read my story <span aria-hidden="true">↓</span></a>
+
+  <main>
+    <section class="chapter" id="me" tabindex="0" aria-labelledby="me-title">
+      <div class="page-layout">
+        <div class="art-space" aria-hidden="true"><svg class="ribbon" focusable="false"></svg></div>
+        <div class="words">
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h1 id="me-title">David <span>Valencia</span></h1>
+              <p class="role">Senior software engineer &amp; frontend designer</p>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <p class="lead">I design the interfaces people use, build the software behind them, and stay with a product after it launches. Today I run several production systems, including two public websites.</p>
+              <p>Much of my engineering work now involves AI. I work with models on my own hardware and build tools that let teams of agents take on longer software projects. I also teach programming. One of the pleasures of doing both is getting to teach in a classroom I built myself.</p>
+            </div></div>
           </div>
-          <figure class="cover-art">
-            <img src="assets/redondo-coast.webp" width="1620" height="922" alt="Beachgoers in the surf beside Redondo’s wooden pier in 1902." fetchpriority="high">
-            <figcaption><span>The surf and pier, 1902</span><a href="https://lccn.loc.gov/2025662467">Detroit Photographic Co. / Library of Congress</a></figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <section id="story" class="story wrap reading" aria-labelledby="story-title">
-      <h2 id="story-title">How I got here</h2>
-      <div class="prose">
-        <p>By the time I joined Juni Learning, I’d already built e-commerce software at Lyon &amp; Post and a consumer website for Keyo AI. At Juni my job was to help someone else turn an idea into a program they understood well enough to change.</p>
-        <p>Six years with those students shaped what I wanted to build next. I had my own ideas about how a coding school should work, from a family signing up for a first lesson to a student coming back to a project they’d been working on for weeks. I built 8Bit Academy around that experience. I still teach there, and I run the platform the school depends on.</p>
-      </div>
-    </section>
-
-    <section id="ai" class="ai-band" aria-labelledby="ai-title">
-      <div class="wrap reading">
-        <div class="section-heading">
-          <h2 id="ai-title">My work in AI</h2>
-          <ul class="chapter-links" aria-label="AI stories">
-            <li><a href="#production">Production workflows</a></li>
-            <li><a href="#models">Local models &amp; evaluation</a></li>
-            <li><a href="#agents">Remote agents &amp; skills</a></li>
-          </ul>
-        </div>
-        <div class="ai-stories">
-          <article id="production">
-            <h3>Behind the cards</h3>
-            <p>Prospect Sports brought me back to e-commerce, this time with a hand in making the product itself. Alongside the storefront, I built the AI-assisted production process that takes original trading card art from design through print preparation. An artist can keep shaping the work, and the same system produces the files that go to the printer.</p>
-          </article>
-          <article id="models">
-            <h3>Working with local AI</h3>
-            <p>I install and run language and image models on my own hardware. For creative work, I’ve adapted image models to give a series of illustrations a consistent style. For software development, I’ve built workflows where local coding agents and hosted models work together on a project.</p>
-            <p>To choose between coding agents, I built a test environment where each one gets the same project and the same assignment. I can compare the software they produce before I decide which agent I want working on my next build.</p>
-          </article>
-          <article id="agents">
-            <h3>Working with agents remotely</h3>
-            <p>When I started giving agents longer assignments, I needed the work to carry on after I closed my laptop. I built a remote workspace where agents can work on different parts of a project in parallel. I can pick up where I left off from another machine, even after an interrupted session.</p>
-            <p>I write reusable skills for the processes I’ve built end to end. One grew out of an estimating project. I connected the design work to the pricing work, then packaged the workflow as a skill someone else could install and use to turn their own drawings into estimates.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="websites" class="websites wrap" aria-labelledby="sites-title">
-      <h2 id="sites-title">Websites</h2>
-      <div class="sites">
-        <article>
-          <a class="site" href="https://www.8bit.academy/" aria-labelledby="academy-title academy-url">
-            <img src="assets/academy-portfolio.webp" width="1360" height="900" alt="The guided tutoring course at 8Bit Academy." loading="lazy">
-            <div>
-              <h3 id="academy-title">8Bit Academy</h3>
-              <p>My online coding school. I built and operate the platform that brings students, families, and instructors together for live lessons.</p>
-              <span class="domain" id="academy-url">8bit.academy <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-        </article>
-        <article>
-          <a class="site" href="https://collectprospect.com/" aria-labelledby="prospect-title prospect-url">
-            <img src="assets/prospect-production.webp" width="1320" height="800" alt="Prospect’s blue foil pack, athlete card packaging, and presentation box." loading="lazy">
-            <div>
-              <h3 id="prospect-title">Prospect Sports</h3>
-              <p>The storefront I built for a series of limited-edition athlete cards. Collectors can follow upcoming releases, and athletes can apply to be featured.</p>
-              <span class="domain" id="prospect-url">collectprospect.com <span aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <div class="background">
-      <div class="wrap background-inner">
-        <section id="teaching" aria-labelledby="teaching-title">
-          <h2 id="teaching-title">Teaching</h2>
-          <div class="prose">
-            <p>At Juni I taught kids writing their first programs and coached students preparing for the USA Computing Olympiad. What I love about teaching is figuring out when a student needs a clearer explanation and when to give them room to follow an idea I wouldn’t have thought of.</p>
-            <p>Leading Juni’s JavaScript curriculum gave me a chance to shape lessons beyond my own classroom. I also developed lessons in Python and machine learning. I still teach at 8Bit, so I get to see how the choices I make as an engineer feel to the person on the other side of the screen.</p>
+    <section class="chapter" id="ai" tabindex="0" aria-labelledby="ai-title">
+      <div class="page-layout">
+        <div class="art-space" aria-hidden="true"><svg class="ribbon" focusable="false"></svg></div>
+        <div class="words">
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h2 id="ai-title">My AI <span>Work</span></h2>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <p class="lead">I build AI into production processes, and I build the tools I use to work with it myself. That’s taken me from adapting image models for original artwork to running a team of coding agents on a software project I can return to from anywhere.</p>
+            </div></div>
           </div>
-        </section>
-        <section id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Education</h2>
-          <dl>
-            <dt>M.A. in Philosophy</dt>
-            <dd>University of Colorado Boulder</dd>
-            <dt>B.S. in Business Administration</dt>
-            <dd>University of Southern California</dd>
-          </dl>
-        </section>
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h3>Taking a process into production</h3>
+              <p>I’ve built several AI-assisted processes from end to end. In creative production, I designed a system that carries artwork through editing and print preparation. In estimating, I connected the drawing to the pricing tools so a design can become a finished estimate. In both cases, I had to understand the job well enough to decide what to give the model, what to put in code, and where the person doing the work needs control.</p>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <h3>Working with local models</h3>
+              <p>I install and run language and image models on my own hardware. With language models, I’ve tested how much context a model can use, how it performs within the memory I have, and what that means for a coding assignment. With image models, I’ve trained adapters on curated artwork and worked with pose, likeness, and style to keep a series visually consistent.</p>
+            </div></div>
+          </div>
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h3>Choosing and coordinating agents</h3>
+              <p>I built my own evaluation tools because I wanted to compare agents on work I’d actually give them. I can start each one with the same project and the same assignment, then compare the changes it makes. That lets me make an informed choice about when to work locally and when to bring in a hosted model.</p>
+              <p>For larger builds, I’ve put those models to work together. One agent can plan a change while others take on independent pieces. I built the tools that divide the work, keep the changes separate while they’re underway, and bring them back into one project.</p>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <h3>Keeping work going across sessions</h3>
+              <p>I work remotely, and an engineering job often outlasts the time I have at my desk. I built a workspace where I can start agents on a remote machine, disconnect, and come back from another device to see what they produced. If a run is interrupted, it can continue from its saved session.</p>
+              <p>I also turn processes I’ve worked out into reusable agent skills. I’ve packaged tools and instructions for jobs such as estimating from drawings and archiving programming projects. Someone else can pick up the skill with their own files and use what I’ve already learned about doing the job.</p>
+            </div></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="chapter" id="websites" tabindex="0" aria-labelledby="websites-title">
+      <div class="page-layout">
+        <div class="art-space" aria-hidden="true"><svg class="ribbon" focusable="false"></svg></div>
+        <div class="words">
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h2 id="websites-title">My <span>Websites</span></h2>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <p class="lead">Two sites I designed, built, and run in production.</p>
+            </div></div>
+          </div>
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h3>8Bit Academy</h3>
+              <p>My online coding school. I built the platform families use to book lessons and the browser-based classroom where students write, run, and return to their own programs. I teach there and run the software that keeps the school operating.</p>
+              <a class="domain" href="https://www.8bit.academy/" target="_blank" rel="noopener">8bit.academy <span aria-hidden="true">↗</span></a>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <h3>Prospect Sports</h3>
+              <p>I built and maintain the storefront for a series of limited-edition athlete trading cards. It’s where collectors can follow upcoming releases and where athletes can apply to appear in a series.</p>
+              <a class="domain" href="https://collectprospect.com/" target="_blank" rel="noopener">collectprospect.com <span aria-hidden="true">↗</span></a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="teaching" tabindex="0" aria-labelledby="teaching-title">
+      <div class="page-layout">
+        <div class="art-space" aria-hidden="true"><svg class="ribbon" focusable="false"></svg></div>
+        <div class="words">
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h2 id="teaching-title">Teaching</h2>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <p class="lead">I came to Juni Learning as a working engineer. I’d already built e-commerce software at Lyon &amp; Post and a consumer website for Keyo AI. At Juni, someone else had the keyboard, and my job was to help them bring their idea to life.</p>
+            </div></div>
+          </div>
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <p>Over six years, I taught students writing their first programs and coached students preparing for the USA Computing Olympiad. What I love about teaching is knowing when to explain something a different way and when to give a student room to try an approach I hadn’t considered.</p>
+              <p>I went on to lead Juni’s JavaScript curriculum and develop lessons in Python and machine learning. That gave me a chance to think about how another instructor would teach a concept as well as how a student would learn it.</p>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <p>When I built my own coding classroom, I could draw on all those lessons. I wanted a student to be able to open last week’s project, try an idea that might break it, and still find their way back to the version that worked. I get to use that classroom with my own students today.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="resume" tabindex="0" aria-labelledby="resume-title">
+      <div class="page-layout">
+        <div class="art-space" aria-hidden="true"><svg class="ribbon" focusable="false"></svg></div>
+        <div class="words">
+          <div class="spread">
+            <div class="passage left"><div class="copy">
+              <h2 id="resume-title">Résumé</h2>
+              <p class="lead">My one-page résumé brings together my experience in software engineering, applied AI, and teaching.</p>
+              <a class="download" href="/assets/david-valencia-resume.pdf?v=4" download="David-Valencia-Resume.pdf">Download résumé <span>PDF · 1 page</span></a>
+            </div></div>
+            <div class="passage right"><div class="copy">
+              <h3>Education</h3>
+              <p><strong>M.A. in Philosophy</strong><br>University of Colorado Boulder</p>
+              <p><strong>B.S. in Business Administration</strong><br>University of Southern California</p>
+              <a class="email" href="mailto:david@8bit.academy">david@8bit.academy</a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer id="resume">
-    <div class="wrap closing" id="experience">
-      <div>
-        <h2>Résumé &amp; contact</h2>
-        <a class="email" href="mailto:david@8bit.academy">david@8bit.academy</a>
-      </div>
-      <a class="download" href="assets/david-valencia-resume.pdf?v=4" download="David-Valencia-Resume.pdf">Download résumé <span>PDF · 1 page</span></a>
-    </div>
-  </footer>
+
+  <nav class="chapters-nav" aria-label="Portfolio sections">
+    <a href="#me">Me</a>
+    <a href="#ai">My AI Work</a>
+    <a href="#websites">My Websites</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#resume">Résumé</a>
+  </nav>
 </body>
 </html>

@@ -8,7 +8,8 @@
 :root {
   --paper: #fff7e9;
   --ink: #2b1c17;
-  --browser-tint: var(--paper);
+  --tone: var(--paper);
+  --type: var(--ink);
   --chapter-focus: #a34d28;
   --bar-height: 3.25rem;
   --mast-height: calc(var(--bar-height) + env(safe-area-inset-top, 0px));
@@ -19,12 +20,11 @@
   --display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--tone);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { --tone: var(--paper); --type: var(--ink); }
 a { color: inherit; text-underline-offset: .22em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { color: #25170f; background: #ffd593; }
@@ -119,10 +119,11 @@ main {
   flex: none;
   height: var(--nav-height);
 }
-body:has(#ai:target) { --tone: #f16426; --type: #26160e; --chapter-focus: #743116; }
-body:has(#websites:target) { --tone: #fff9ef; }
-body:has(#teaching:target) { --tone: #fae6ca; }
-body:has(#resume:target) {
+#me { --tone: var(--paper); }
+:root:has(#ai:target), #ai { --tone: #f16426; --type: #26160e; --chapter-focus: #743116; }
+:root:has(#websites:target), #websites { --tone: #fff9ef; }
+:root:has(#teaching:target), #teaching { --tone: #fae6ca; }
+:root:has(#resume:target), #resume {
   --tone: #c74312; --type: #fff9eb;
   --chapter-focus: #ffcf9c;
 }
@@ -243,33 +244,8 @@ h3 {
 }
 
 @media (max-width: 46rem), (pointer: coarse) {
-  :root, #me { --browser-tint: #edcfad; }
-  :root { background-color: var(--browser-tint); }
-  :root:has(#websites:target), #websites { --browser-tint: #f1d8bb; }
-  :root:has(#teaching:target), #teaching { --browser-tint: #e6bf96; }
-  :root:has(#ai:target), #ai {
-    --browser-tint: #8f4225;
-    --bar-blend: 1.05rem;
-  }
-  :root:has(#resume:target), #resume { --browser-tint: var(--paper); }
-  body:not(:has(#resume:target)), body:not(:has(#resume:target)) :is(.mast, .chapters-nav) {
-    background-color: var(--browser-tint);
-  }
   body:not(:has(#resume:target)) :is(.mast, .chapters-nav) {
     --bar-rule: var(--tone);
-  }
-  .mast { --tint-inset: env(safe-area-inset-top, 0px) 0 0; }
-  .chapters-nav {
-    --tint-inset: 0 0 env(safe-area-inset-bottom, 0px);
-    --tint-direction: to top;
-  }
-  body:not(:has(#resume:target)) :is(.mast, .chapters-nav)::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: var(--tint-inset);
-    background: linear-gradient(var(--tint-direction, to bottom), transparent, var(--tone) var(--bar-blend, 100%));
-    pointer-events: none;
   }
   body:not(:has(:is(#ai, #resume):target)) a {
     -webkit-tap-highlight-color: rgb(163 77 40 / 18%);

@@ -4,7 +4,12 @@
   const skip = document.querySelector('.skip');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const mobileHeader = matchMedia('(max-width: 46rem), (pointer: coarse)');
+  // Keep bookmarks from the previous homepage pointing to the corresponding chapter.
+  const oldChapters = new Map([
+    ['main', 'me'], ['story', 'me'],
+    ['production', 'ai'], ['models', 'ai'], ['agents', 'ai'],
+    ['education', 'resume'], ['experience', 'resume']
+  ]);
   const colors = {
     '--ribbon-deep': '#862208',
     '--ribbon-mid': '#f65717',
@@ -172,13 +177,11 @@
     }
   }
 
-  function syncBrowserTint() {
-    // On a direct link, the selected chapter is known before the browser paints :target.
-    themeColor.content = getComputedStyle(active).getPropertyValue('--browser-tint').trim();
-  }
-
   function selectSection() {
-    const section = sections.get(location.hash.slice(1)) || sections.get('me');
+    const fragment = location.hash.slice(1);
+    const id = oldChapters.get(fragment) || fragment;
+    if (id !== fragment) location.replace('#' + id);
+    const section = sections.get(id) || sections.get('me');
     if (section === active) return;
     // Capture the visible shade before cancelling a transition interrupted by a second click.
     const previousColors = active && !reducedMotion.matches && palette(art);
@@ -186,7 +189,7 @@
     finishTransition();
     const previous = active;
     active = section;
-    syncBrowserTint();
+    themeColor.content = getComputedStyle(section).getPropertyValue('--tone').trim();
     art = section.querySelector('.art-space');
     svg = art.querySelector('svg.ribbon');
     for (const link of links) {
@@ -217,7 +220,6 @@
   window.addEventListener('popstate', selectSection);
   window.addEventListener('hashchange', selectSection);
   window.addEventListener('pageshow', selectSection);
-  mobileHeader.addEventListener('change', syncBrowserTint);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       svg.pauseAnimations();
