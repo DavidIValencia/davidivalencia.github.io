@@ -10,9 +10,9 @@
   --ink: #2b1c17;
   --browser-tint: var(--paper);
   --chapter-focus: #a34d28;
-  --mast-height: calc(3.25rem + env(safe-area-inset-top, 0px));
-  --nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
-  --footer-fade: .75rem;
+  --bar-height: 3.25rem;
+  --mast-height: calc(var(--bar-height) + env(safe-area-inset-top, 0px));
+  --nav-height: calc(var(--bar-height) + env(safe-area-inset-bottom, 0px));
   --edge: clamp(1.3rem, 5vw, 6.5rem);
   --left-edge: max(var(--edge), env(safe-area-inset-left, 0px));
   --right-edge: max(var(--edge), env(safe-area-inset-right, 0px));
@@ -40,66 +40,44 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip:focus { top: calc(.5rem + env(safe-area-inset-top, 0px)); transform: none; }
 
 .mast, .chapters-nav {
+  --bar-rule: color-mix(in srgb, currentColor 26%, transparent);
   position: fixed;
   inset-inline: 0;
   z-index: 3;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding-inline: var(--left-edge) var(--right-edge);
+  color: var(--type);
+  background: var(--tone);
+  font-size: .85rem;
+  font-weight: 630;
 }
 .mast {
   top: 0;
   height: var(--mast-height);
   padding-top: env(safe-area-inset-top, 0px);
-  justify-content: space-between;
   gap: 1rem;
-  color: var(--type);
-  background: var(--tone);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-  font-size: .85rem;
-  font-weight: 630;
+  border-bottom: 1px solid var(--bar-rule);
 }
 .mast a { text-decoration: none; }
 .chapters-nav {
   bottom: 0;
   height: var(--nav-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  gap: clamp(1.25rem, 3vw, 3.6rem);
-  color: var(--type);
-  pointer-events: none;
-}
-.chapters-nav::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 env(safe-area-inset-bottom, 0px);
-  color: var(--nav-wash, var(--tone));
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, currentColor 72%, transparent) 34% 66%, transparent);
+  gap: .35rem;
+  border-top: 1px solid var(--bar-rule);
   pointer-events: none;
 }
 .chapters-nav a {
-  position: relative;
   display: inline-flex;
   align-items: center;
   height: 100%;
   text-decoration: none;
   white-space: nowrap;
   pointer-events: auto;
-  font-size: clamp(.82rem, 1.15vw, 1rem);
-  font-weight: 680;
 }
-.chapters-nav a::after {
-  position: absolute;
-  bottom: 15%;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  content: "";
-  background: var(--nav-accent, #993910);
-  box-shadow: 0 0 0 1px var(--tone);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.chapters-nav a[aria-current="location"]::after { transform: scaleX(1); }
+.chapters-nav a[aria-current="location"] { text-decoration: underline; }
 .chapters-nav a:focus-visible { outline-offset: -2px; }
 @media (hover: hover) {
   .chapters-nav a:not([aria-current]):hover { text-decoration: underline; }
@@ -117,7 +95,7 @@ main {
   position: absolute;
   inset: 0;
   overflow: hidden auto;
-  scroll-padding-bottom: calc(var(--nav-height) + var(--footer-fade) + 4px);
+  scroll-padding-bottom: calc(var(--nav-height) + 1rem);
   overscroll-behavior: none;
   visibility: hidden;
 }
@@ -133,24 +111,20 @@ main {
   isolation: isolate;
   min-height: 100%;
 }
-/* Reserve the footer in the reading flow. Its sticky surface shields links in
-   the copy, lets swipes reach the chapter, and sits underneath the moving art. */
+/* Reserve the bar and route swipes between its links to the reading pane. */
 .page-layout::after {
   content: "";
   position: sticky;
   bottom: 0;
   flex: none;
-  margin-top: calc(-1 * var(--footer-fade));
-  height: calc(var(--nav-height) + var(--footer-fade));
-  color: var(--tone);
-  background: linear-gradient(to bottom, transparent, currentColor var(--footer-fade));
+  height: var(--nav-height);
 }
-body:has(#ai:target) { --tone: #f16426; --type: #26160e; --nav-accent: #63270f; --chapter-focus: #743116; }
+body:has(#ai:target) { --tone: #f16426; --type: #26160e; --chapter-focus: #743116; }
 body:has(#websites:target) { --tone: #fff9ef; }
 body:has(#teaching:target) { --tone: #fae6ca; }
 body:has(#resume:target) {
   --tone: #c74312; --type: #fff9eb;
-  --nav-accent: var(--type); --nav-wash: #802c15; --chapter-focus: #ffcf9c;
+  --chapter-focus: #ffcf9c;
 }
 .chapter { --ribbon-deep: #8d2f13; --ribbon-mid: #f26a26; --ribbon-light: #ffac66; --ribbon-glint: #ffdeb3; }
 #ai { --ribbon-deep: #ae6036; --ribbon-mid: #ebae71; --ribbon-light: #ffdfaf; --ribbon-glint: #fff5db; }
@@ -231,14 +205,14 @@ h3 {
 .copy .download { margin-top: 1.35rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mast, main { transition: background-color .45s, color .35s; }
-  .page-layout::after, .chapters-nav::before { transition: color .45s; }
-  body.ink-cut :is(main, .mast), body.ink-cut .chapters-nav::before, body.ink-cut .page-layout::after { transition: none; }
-  .chapters-nav a::after { transition: transform .26s ease-out; }
+  .mast, .chapters-nav, main { transition: background-color .45s, color .35s; }
+  body.ink-cut :is(main, .mast, .chapters-nav) { transition: none; }
 }
 @media (max-width: 46rem) {
-  :root { --mast-height: calc(2.75rem + env(safe-area-inset-top, 0px)); --nav-height: calc(3.25rem + env(safe-area-inset-bottom, 0px)); }
-  :root { --edge: clamp(1rem, 4vw, 2.1rem); }
+  :root {
+    --bar-height: 2.75rem;
+    --edge: clamp(1rem, 4vw, 2.1rem);
+  }
   .words, :is(#me, #resume) .words { padding: clamp(2.2rem, 8vw, 3.8rem) var(--right-edge) clamp(3.2rem, 12vw, 5rem) var(--left-edge); }
   .spread { display: block; }
   .spread + .spread, .passage + .passage { margin-top: clamp(3.5rem, 17vw, 6rem); }
@@ -253,12 +227,7 @@ h3 {
     padding: .72rem .8rem;
   }
   .download span { display: block; margin-top: .2rem; }
-  .chapters-nav { gap: .4rem; justify-content: space-between; }
-  .mast { font-size: .78rem; }
-}
-@media (max-width: 24rem) {
-  .chapters-nav { padding-inline: max(.7rem, env(safe-area-inset-left, 0px)) max(.7rem, env(safe-area-inset-right, 0px)); gap: .2rem; }
-  .chapters-nav a { font-size: .79rem; }
+  .mast, .chapters-nav { font-size: .78rem; }
 }
 
 @media (forced-colors: none) {
@@ -270,9 +239,7 @@ h3 {
 }
 @media (forced-colors: active) {
   .art-space { visibility: hidden; }
-  .chapters-nav { background: Canvas; }
-  .chapters-nav::before { display: none; }
-  .chapters-nav a[aria-current] { text-decoration: underline; }
+  .mast, .chapters-nav { background: Canvas; }
 }
 
 @media (max-width: 46rem), (pointer: coarse) {
@@ -282,22 +249,26 @@ h3 {
   :root:has(#teaching:target), #teaching { --browser-tint: #e6bf96; }
   :root:has(#ai:target), #ai {
     --browser-tint: #8f4225;
-    --mast-blend: 1.05rem;
+    --bar-blend: 1.05rem;
   }
   :root:has(#resume:target), #resume { --browser-tint: var(--paper); }
-  body:not(:has(#resume:target)), body:not(:has(#resume:target)) .mast {
+  body:not(:has(#resume:target)), body:not(:has(#resume:target)) :is(.mast, .chapters-nav) {
     background-color: var(--browser-tint);
   }
-  body:not(:has(#resume:target)) .mast {
-    border-bottom-color: var(--tone);
+  body:not(:has(#resume:target)) :is(.mast, .chapters-nav) {
+    --bar-rule: var(--tone);
   }
-  /* Carry the solid browser tint through the safe area and fade it into the chapter. */
-  body:not(:has(#resume:target)) .mast::before {
+  .mast { --tint-inset: env(safe-area-inset-top, 0px) 0 0; }
+  .chapters-nav {
+    --tint-inset: 0 0 env(safe-area-inset-bottom, 0px);
+    --tint-direction: to top;
+  }
+  body:not(:has(#resume:target)) :is(.mast, .chapters-nav)::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: env(safe-area-inset-top, 0px) 0 0;
-    background: linear-gradient(to bottom, transparent, var(--tone) var(--mast-blend, 100%));
+    inset: var(--tint-inset);
+    background: linear-gradient(var(--tint-direction, to bottom), transparent, var(--tone) var(--bar-blend, 100%));
     pointer-events: none;
   }
   body:not(:has(:is(#ai, #resume):target)) a {
